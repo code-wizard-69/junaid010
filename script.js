@@ -1,0 +1,133 @@
+// Portfolio interactions: mobile menu, showcase tabs, work slider, reveal on scroll.
+document.documentElement.classList.remove('no-js');
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Mobile menu
+const menuBtn = document.querySelector('.menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) {
+      mobileMenu.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+// Showcase tabs
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = [...document.querySelectorAll('.panel')];
+const pathLabel = document.getElementById('win-path');
+const selectTab = (tab) => {
+  tabs.forEach((t) => {
+    const active = t === tab;
+    t.classList.toggle('is-active', active);
+    t.setAttribute('aria-selected', String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  panels.forEach((p) => p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls')));
+  if (pathLabel) pathLabel.textContent = tab.dataset.path;
+};
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    selectTab(next);
+    next.focus();
+  });
+});
+
+// Sliders (work, recommendations): each section's arrows drive its own slider
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+  const section = slider.closest('section');
+  const prevBtn = section.querySelector('[data-slide="prev"]');
+  const nextBtn = section.querySelector('[data-slide="next"]');
+  if (!prevBtn || !nextBtn) return;
+  const cardStep = () => {
+    const card = slider.firstElementChild;
+    const gap = parseFloat(getComputedStyle(slider).columnGap) || 24;
+    return card ? card.getBoundingClientRect().width + gap : 400;
+  };
+  const updateButtons = () => {
+    const max = slider.scrollWidth - slider.clientWidth - 2;
+    prevBtn.disabled = slider.scrollLeft <= 2;
+    nextBtn.disabled = slider.scrollLeft >= max;
+  };
+  const move = (dir) => slider.scrollBy({ left: dir * cardStep(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  prevBtn.addEventListener('click', () => move(-1));
+  nextBtn.addEventListener('click', () => move(1));
+  slider.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+
+  // Autoplay: advance every few seconds, loop to the start at the end.
+  // Pauses while hovered, focused, touched, off screen or in a background tab; off for reduced motion.
+  const delay = Number(slider.dataset.autoplay);
+  if (!delay || reduceMotion.matches) return;
+  let paused = false;
+  let visible = false;
+  const pause = () => { paused = true; };
+  const resume = () => { paused = false; };
+  [slider, prevBtn, nextBtn].forEach((el) => {
+    el.addEventListener('mouseenter', pause);
+    el.addEventListener('mouseleave', resume);
+    el.addEventListener('focusin', pause);
+    el.addEventListener('focusout', resume);
+  });
+  slider.addEventListener('touchstart', pause, { passive: true });
+  slider.addEventListener('touchend', () => setTimeout(resume, delay), { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.4 }).observe(slider);
+  } else {
+    visible = true;
+  }
+  setInterval(() => {
+    if (paused || !visible || document.hidden) return;
+    const atEnd = slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2;
+    if (atEnd) slider.scrollTo({ left: 0, behavior: 'smooth' });
+    else move(1);
+  }, delay);
+});
+
+// Reveal on scroll
+const revealItems = document.querySelectorAll('.reveal');
+if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+  revealItems.forEach((el) => el.classList.add('is-visible'));
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealItems.forEach((el) => observer.observe(el));
+}
+
+// Lightbox for diagrams: opens the image full size; without JS the link opens it in a new tab
+const lightbox = document.querySelector('.lightbox');
+if (lightbox && typeof lightbox.showModal === 'function') {
+  const lbImg = lightbox.querySelector('img');
+  document.querySelectorAll('[data-lightbox]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const img = link.querySelector('img');
+      lbImg.src = link.getAttribute('href');
+      lbImg.alt = img ? img.alt : '';
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+}
+
+// Footer year
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();

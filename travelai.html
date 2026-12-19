@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelAI case study · Junaid Iqbal</title>
+<meta name="description" content="How I designed AWS infrastructure for TravelAI: governed AI memory with MCP, consent checks, and a tamper-proof audit vault for GDPR and the EU AI Act.">
+<meta property="og:title" content="TravelAI case study · Junaid Iqbal">
+<meta property="og:description" content="How I designed AWS infrastructure for TravelAI: governed AI memory with MCP, consent checks, and a tamper-proof audit vault for GDPR and the EU AI Act.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a><header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Junaid Iqbal, home"><span class="wordmark">Junaid Iqbal<svg class="swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C52 12.5 122 10 198 1.5C124 6 58 7 3 2.6Z" fill="#2CC4B4"/></svg></span></a>
+    <nav class="nav-links" aria-label="Main"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a></nav>
+    <div class="nav-cta">
+      <a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+      <a href="index.html#contact" class="btn btn-primary">Let's talk <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a><a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a><a href="index.html#contact" class="btn btn-primary">Let's talk →</a></nav>
+</header>
+<main id="main">
+<section class="cs-hero">
+  <div class="container">
+    <a href="index.html#featured" class="hero-note">← Back to portfolio</a>
+    <p class="eyebrow" style="margin-top:28px;">Case study · AI and data infrastructure</p>
+    <h1>TravelAI: <span class="grad">governed memory for AI travel agents.</span></h1>
+    <p class="lead">An AWS-native platform that stores each traveler's profile once, lets AI agents read it safely through MCP, and keeps a tamper-proof record of every AI decision for GDPR and the EU AI Act.</p>
+    <div class="meta"><div><span>My role</span><p>AWS architecture and infrastructure build</p></div><div><span>Deployments</span><p>Consumer cloud and in-account enterprise</p></div><div><span>Compliance</span><p>GDPR and EU AI Act, audit by design</p></div><div><span>Core stack</span><p>ECS Fargate · Bedrock · Kinesis · Aurora</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px; padding-bottom:56px;">
+  <div class="container two-col">
+    <div class="reveal"><h2>The problem</h2><p>Travel sites want AI agents that remember a traveler's preferences, including sensitive ones like health and diet. Under the EU AI Act they must also show what data an AI saw and why it decided, and under GDPR a traveler can revoke consent or ask to be erased at any time.</p></div>
+    <div class="reveal"><h2>What we built</h2><p>A fail-closed, event-driven memory platform. Every interaction is an event. A compiler checks consent before anything becomes part of the profile. Agents read a filtered, rendered <span class="mono" style="font-size:14px;">traveler.md</span> from cache, and the raw history sits in an immutable audit vault.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:24px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="section-title" style="font-size:40px;">From request <span class="grad">to audit vault.</span></h2>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/travelai-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full TravelAI architecture diagram"><img src="assets/work/travelai-architecture.svg" alt="TravelAI architecture, pattern B, with 13 numbered flows from request to audit vault" width="1880" height="1010" style="aspect-ratio:1880 / 1010"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Seven layers</p><h2 class="section-title" style="font-size:40px;">Each layer has <span class="grad">one job.</span></h2></div>
+    <div class="grid-3"><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">01</span><h3>Ingress and edge</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">Shield · WAF · ALB · Auth0</p><p>DDoS protection and request filtering before anything reaches code. The ALB routes Web, MCP and voice traffic from one entry point.</p></article><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">02</span><h3>Compute, AI and policy</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">ECS Fargate · Verified Permissions · Bedrock</p><p>Cedar policies give attribute-level access: an agent can read dietary preferences but not a passport number. Every model call passes guardrails.</p></article><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">03</span><h3>Event transport</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">Kinesis Data Streams</p><p>Fail-closed backbone. If the compiler is down, events wait in the stream for up to 365 days, so there is never an audit gap.</p></article><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">04</span><h3>Ingestion compiler</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">ECS worker · Firehose</p><p>Two branches: a real-time consent check into Aurora, and batched Parquet into the data lake for analytics.</p></article><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">05</span><h3>Storage and audit vault</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">S3 Object Lock · Aurora · KMS</p><p>Write-once audit history that even the root account can’t delete, plus the governed profile in JSONB across 17 sections.</p></article><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">06</span><h3>Audit window</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">Athena · Glue Catalog</p><p>Auditors run plain SQL on the immutable history with no warehouse to maintain and no idle cost.</p></article><article class="mini-card reveal" style="background:#fff;"><span class="mono-tag">07</span><h3>Enterprise extension</h3><p style="color:var(--accent-ink); font-size:13px; margin-top:6px;">Step Functions · AWS Batch</p><p>Deployed inside a partner’s own AWS account. Historical booking data runs through the same compiler image, so it follows the same consent rules.</p></article></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Key decisions</p><h2 class="section-title" style="font-size:40px;">Trade-offs, <span class="grad">written down.</span></h2></div>
+    <div class="grid-2"><article class="decision reveal"><div class="decision-top"><span class="pick">Aurora PostgreSQL</span><span class="hero-note">over</span><span class="over">DynamoDB</span></div><p>Travelers, trips and consent records need relational joins. JSONB still gives the profile a flexible, evolving schema.</p></article><article class="decision reveal"><div class="decision-top"><span class="pick">Athena</span><span class="hero-note">over</span><span class="over">OpenSearch</span></div><p>Audits are ad hoc, not continuous. Pay-per-query beats an always-on cluster that costs money at zero traffic.</p></article><article class="decision reveal"><div class="decision-top"><span class="pick">AWS Batch on Fargate</span><span class="hero-note">over</span><span class="over">AWS Glue</span></div><p>For quarterly historical backfills where speed isn’t critical, paying only for vCPU and memory runs about 60 to 70% cheaper.</p></article><article class="decision reveal"><div class="decision-top"><span class="pick">Fargate now</span><span class="hero-note">over</span><span class="over">EC2 from day one</span></div><p>No servers to patch while traffic is unpredictable. A planned EC2 + Fargate hybrid takes over once steady load makes the 20 to 30% premium matter.</p></article><article class="decision reveal"><div class="decision-top"><span class="pick">KMS crypto-shredding</span><span class="hero-note">over</span><span class="over">Deleting records</span></div><p>The audit vault can’t be changed. Deleting a traveler’s own key makes their history unreadable, so erasure works without breaking immutability.</p></article><article class="decision reveal"><div class="decision-top"><span class="pick">Render on demand</span><span class="hero-note">over</span><span class="over">Stored .md files</span></div><p>traveler.md is built from Aurora per request, so each agent gets only the fields its permissions allow.</p></article></div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal"><p class="eyebrow">How memory flows</p><h2 class="section-title" style="font-size:36px;">Fast reads, <span class="grad">governed writes.</span></h2><p class="section-sub" style="font-size:16px;">Aurora is the single source of truth. Redis serves every read. S3 is never on the user path; it's for audits, replays and analytics.</p></div>
+    <ol class="flow-list reveal"><li><b>01</b><span>On sign-in, the profile loads from Aurora into Redis.</span></li><li><b>02</b><span>An AI agent asks over MCP. Verified Permissions decides what it may see, and <span class="mono" style="font-size:13px;">traveler.md</span> is rendered with the rest filtered out.</span></li><li><b>03</b><span>A change becomes an event. The compiler checks consent, writes to Aurora and invalidates the cache.</span></li><li><b>04</b><span>If a human and an AI edit at once, a version hash returns 409 to the stale writer.</span></li><li><b>05</b><span>Erasure request? Delete the traveler’s KMS key and their locked S3 history can never be read again.</span></li></ol>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <h2>Building something like this?<br><span class="grad">Let's talk architecture.</span></h2>
+    
+    <div class="hero-ctas">
+      <a href="mailto:junaidiqbalshah011@gmail.com" class="btn btn-primary btn-lg">Email me <span aria-hidden="true">→</span></a>
+      <a href="index.html" class="btn btn-ghost btn-lg">Back to portfolio</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Junaid Iqbal</span>
+    <span>Lahore, Pakistan · Remote · <a href="mailto:junaidiqbalshah011@gmail.com">junaidiqbalshah011@gmail.com</a></span>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Diagram"><button class="lightbox-close" aria-label="Close">×</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>
