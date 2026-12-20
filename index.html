@@ -76,7 +76,8 @@
     <div class="showcase reveal">
       <h2>What I build, <span class="grad">end to end</span></h2>
       <div class="window">
-        <div class="window-bar"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="window-url">junaid.dev / <span id="win-path">agent-run</span></span></div>
+        <div class="window-bar"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="window-url">junaidiqbalshah.netlify.app / <span id="win-path">agent-run</span></span></div>
+        <div class="window-body">
         <div class="panel is-active" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent">
           <div class="panel-grid">
             <div class="chat">
@@ -84,6 +85,7 @@
               <div class="msg tool"><b>tool</b> postgres.query · customers, subscriptions</div>
               <div class="msg tool"><b>tool</b> s3.read · support-tickets/2026-Q3</div>
               <div class="msg bot">12 accounts churned. 8 mentioned onboarding problems in support tickets; 3 switched to a competitor's annual plan. Report ready.</div>
+              <p class="run-status"><span class="ok-dot" aria-hidden="true"></span>2 tool calls · every answer traced to source data</p>
             </div>
             <div class="side">
               <div class="side-card"><p class="side-label">MCP server</p><ul><li>✓ Pydantic validation</li><li>✓ Role-based tool guards</li><li>✓ Rate limiting</li><li>✓ ECS Fargate + CloudWatch</li></ul></div>
@@ -92,32 +94,53 @@
           </div>
         </div>
         <div class="panel" id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline">
-          <div class="flow">
-            <div class="node"><span>Sources</span><b>Events, APIs</b></div><span class="arrow" aria-hidden="true">→</span>
-            <div class="node accent"><span>Stream</span><b>Kafka · Kinesis</b></div><span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><span>Transform</span><b>PySpark · Airflow</b></div><span class="arrow" aria-hidden="true">→</span>
-            <div class="node"><span>Store</span><b>S3 · RDS · Mongo</b></div>
+          <div class="panel-grid">
+            <div class="chat">
+              <div class="msg user">Nightly run: ingest clickstream and billing events into the data lake</div>
+              <div class="msg tool"><b>stream</b> kafka.consume · events.clickstream, events.billing</div>
+              <div class="msg tool"><b>spark</b> pyspark.transform · dedupe, schema checks</div>
+              <div class="msg tool"><b>store</b> s3.write · lake/events/2026-12-19</div>
+              <div class="msg bot">Run complete. All events validated and written to the lake; malformed events were quarantined for review instead of dropped.</div>
+              <p class="run-status"><span class="ok-dot" aria-hidden="true"></span>3 stages · schema checked before anything moves downstream</p>
+            </div>
+            <div class="side">
+              <div class="side-card"><p class="side-label">Data pipeline</p><ul><li>✓ Kafka + Kinesis streams</li><li>✓ PySpark on S3 data lakes</li><li>✓ Airflow scheduling</li><li>✓ Validation at every stage</li></ul></div>
+              <div class="side-card tint"><p class="side-label">Daily volume</p><p class="big">50GB+</p><p class="hero-note">validated, quarantined, never lost</p></div>
+            </div>
           </div>
-          <div class="bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:85%"></i><i style="--h:78%"></i><i style="--h:92%"></i><i style="--h:74%"></i><i style="--h:88%"></i><i style="--h:96%"></i><i style="--h:90%"></i></div>
-          <p class="panel-caption"><b>50GB+</b> of event data a day, validated before it moves downstream.</p>
         </div>
         <div class="panel" id="panel-migration" role="tabpanel" aria-labelledby="tab-migration">
-          <div class="rows">
-            <div class="row"><span>User records</span><div class="prog"><i style="--w:100%"></i></div><b>1M+</b></div>
-            <div class="row"><span>Subscriptions</span><div class="prog"><i style="--w:100%"></i></div><b>✓</b></div>
-            <div class="row"><span>Payment history</span><div class="prog"><i style="--w:100%"></i></div><b>✓</b></div>
-            <div class="row"><span>Downtime</span><div class="prog ok"><i style="--w:100%"></i></div><b style="color:var(--ok)">0 min</b></div>
+          <div class="panel-grid">
+            <div class="chat">
+              <div class="msg user">Merge the acquired platform's users into our main database, with no downtime</div>
+              <div class="msg tool"><b>sync</b> sqs.events · keep both apps in sync during the move</div>
+              <div class="msg tool"><b>move</b> python.migrate · users, subscriptions, payments → RDS</div>
+              <div class="msg tool"><b>check</b> python.validate · row counts and checksums per batch</div>
+              <div class="msg bot">1M+ records moved. Every subscription and payment matched on both sides, and neither app went offline.</div>
+              <p class="run-status"><span class="ok-dot" aria-hidden="true"></span>0 mismatches · every batch verified before cutover</p>
+            </div>
+            <div class="side">
+              <div class="side-card"><p class="side-label">Migration</p><ul><li>✓ Amazon RDS (PostgreSQL)</li><li>✓ Custom Python validation</li><li>✓ SQS + SNS event sync</li><li>✓ Single sign-on for both apps</li></ul></div>
+              <div class="side-card tint"><p class="side-label">Downtime</p><p class="big">0 min</p><p class="hero-note">1M+ records, every one matched</p></div>
+            </div>
           </div>
-          <p class="panel-caption">Zero-downtime move to Amazon RDS with custom Python validation at every step.</p>
         </div>
         <div class="panel" id="panel-fullstack" role="tabpanel" aria-labelledby="tab-fullstack">
-          <div class="layers">
-            <div class="layer"><span>Frontend</span><b>React · React Native · JavaScript</b></div>
-            <div class="layer"><span>API</span><b>Rails · Django REST · FastAPI · Node</b></div>
-            <div class="layer"><span>Jobs</span><b>Celery · Redis</b></div>
-            <div class="layer"><span>Data</span><b>PostgreSQL · MongoDB · S3</b></div>
+          <div class="panel-grid">
+            <div class="chat">
+              <div class="msg user">Ship a pharmacy module for the web and mobile apps</div>
+              <div class="msg tool"><b>db</b> postgres.schema · products, orders, prescriptions</div>
+              <div class="msg tool"><b>api</b> rails.api · orders endpoints with token auth + RBAC</div>
+              <div class="msg tool"><b>ui</b> react.build · web and React Native screens</div>
+              <div class="msg bot">Pharmacy module live on web and mobile, both running on one API with role-based access.</div>
+              <p class="run-status"><span class="ok-dot" aria-hidden="true"></span>schema → API → UI · one engineer, end to end</p>
+            </div>
+            <div class="side">
+              <div class="side-card"><p class="side-label">Full stack</p><ul><li>✓ React + React Native</li><li>✓ Rails · Django · FastAPI · Node</li><li>✓ Celery + Redis jobs</li><li>✓ PostgreSQL · MongoDB</li></ul></div>
+              <div class="side-card tint"><p class="side-label">Patient lookups</p><p class="big">35%</p><p class="hero-note">faster after API and query tuning</p></div>
+            </div>
           </div>
-          <p class="panel-caption">Enterprise SaaS, health-tech and billing products, owned from schema to UI.</p>
+        </div>
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="What I build">

@@ -33,12 +33,32 @@ const selectTab = (tab) => {
   panels.forEach((p) => p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls')));
   if (pathLabel) pathLabel.textContent = tab.dataset.path;
 };
+// Autoplay: cycles the tabs while the showcase is on screen; pauses on hover or focus, stops for good once a tab is chosen
+const tablist = document.querySelector('.tabs');
+const showcase = tablist && tablist.closest('.showcase');
+const stopAutoplay = () => tablist && tablist.classList.remove('is-auto');
+if (showcase && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  tablist.classList.add('is-auto');
+  showcase.classList.add('is-offscreen');
+  const pause = (paused) => tablist.classList.toggle('is-paused', paused);
+  showcase.addEventListener('mouseenter', () => pause(true));
+  showcase.addEventListener('mouseleave', () => pause(showcase.contains(document.activeElement)));
+  showcase.addEventListener('focusin', () => pause(true));
+  showcase.addEventListener('focusout', (event) => pause(showcase.contains(event.relatedTarget) || showcase.matches(':hover')));
+  new IntersectionObserver(([entry]) => showcase.classList.toggle('is-offscreen', !entry.isIntersecting), { threshold: 0.35 }).observe(showcase);
+  tablist.addEventListener('animationend', (event) => {
+    if (event.animationName !== 'tab-progress' || !tablist.classList.contains('is-auto')) return;
+    const current = tabs.findIndex((t) => t.classList.contains('is-active'));
+    selectTab(tabs[(current + 1) % tabs.length]);
+  });
+}
 tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('click', () => { stopAutoplay(); selectTab(tab); });
   tab.addEventListener('keydown', (event) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
     const next = tabs[(i + step + tabs.length) % tabs.length];
+    stopAutoplay();
     selectTab(next);
     next.focus();
   });
