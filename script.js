@@ -64,6 +64,28 @@ tabs.forEach((tab, i) => {
   });
 });
 
+// Work filters: show only AI, full stack or data projects, renumber them and go back to the first card
+const filterBtns = [...document.querySelectorAll('[data-filter]')];
+const workSlider = document.querySelector('#work [data-slider]');
+const workCards = [...document.querySelectorAll('#work .work-card')];
+const workHint = document.querySelector('#work .slider-hint');
+const applyFilter = (filter) => {
+  const shown = workCards.filter((card) => filter === 'all' || card.dataset.cat.split(' ').includes(filter));
+  workCards.forEach((card) => { card.hidden = !shown.includes(card); });
+  shown.forEach((card, i) => {
+    card.setAttribute('aria-label', `${i + 1} of ${shown.length}`);
+    const tag = card.querySelector('.tag');
+    if (tag) tag.textContent = `${i + 1}/${shown.length}`;
+  });
+  filterBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter)));
+  if (workHint) workHint.textContent = `${shown.length} project${shown.length === 1 ? '' : 's'} · scroll or use the arrows`;
+  if (workSlider) {
+    workSlider.scrollTo({ left: 0 });
+    workSlider.dispatchEvent(new Event('scroll'));
+  }
+};
+filterBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
 // Sliders (work, recommendations): each section's arrows drive its own slider
 document.querySelectorAll('[data-slider]').forEach((slider) => {
   const section = slider.closest('section');

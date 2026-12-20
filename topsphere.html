@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopSphere Resume case study · Junaid Iqbal</title>
+<meta name="description" content="How I built TopSphere Resume, a resume-writing platform where Slack, Trello, email and Stripe update themselves: orders reach writers in seconds, drafts are watermarked and billed automatically, and nobody updates a board by hand.">
+<meta property="og:title" content="TopSphere Resume case study · Junaid Iqbal">
+<meta property="og:description" content="How I built TopSphere Resume, a resume-writing platform where Slack, Trello, email and Stripe update themselves: orders reach writers in seconds, drafts are watermarked and billed automatically, and nobody updates a board by hand.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://junaidiqbalshah.netlify.app/topsphere.html">
+<meta property="og:url" content="https://junaidiqbalshah.netlify.app/topsphere.html">
+<meta property="og:site_name" content="Junaid Iqbal">
+<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-topsphere.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TopSphere Resume case study: order-to-delivery automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TopSphere Resume case study · Junaid Iqbal">
+<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-topsphere.png">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a><header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Junaid Iqbal, home"><span class="wordmark">Junaid Iqbal<svg class="swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C52 12.5 122 10 198 1.5C124 6 58 7 3 2.6Z" fill="#2CC4B4"/></svg></span></a>
+    <nav class="nav-links" aria-label="Main"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a></nav>
+    <div class="nav-cta">
+      <a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+      <a href="index.html#contact" class="btn btn-primary">Let's talk <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a><a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a><a href="index.html#contact" class="btn btn-primary">Let's talk →</a></nav>
+</header>
+<main id="main">
+<section class="cs-hero">
+  <div class="container">
+    <a href="index.html#work" class="hero-note">← Back to portfolio</a>
+    <p class="eyebrow" style="margin-top:28px;">Freelance case study · Web platform and workflow automation</p>
+    <h1>TopSphere Resume: <span class="grad">a resume-writing business that runs itself, from order to delivery.</span></h1>
+    <p class="lead">TopSphere Resume is a professional resume-writing service for US job seekers. Customers order a resume, cover letter or LinkedIn makeover, a certified writer drafts it, and on some packages they pay only after seeing the first draft. I built the platform and the automation that ties it to Slack, Trello, email and Stripe, so from order to final delivery nobody on the team updates a board or sends a file by hand.</p>
+    <div class="meta"><div><span>My role</span><p>Freelance engineer: built, integrated and deployed the whole platform</p></div><div><span>Users</span><p>US job seekers and the resume-writing team</p></div><div><span>Status</span><p>Live at <a href="https://www.topsphereresume.com/" target="_blank" rel="noopener">topsphereresume.com</a>, generating revenue for the client</p></div><div><span>Core stack</span><p>Ruby on Rails · Next.js · Sidekiq · Heroku</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px; padding-bottom:40px;">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">The problem</p><h2 class="section-title">Writers were losing time <span class="grad">to admin, not writing.</span></h2>
+    <p class="section-sub" style="max-width:820px;">Every order passed through several hands and tools: the website, the writers, a Trello board, email and payment. Each hand-off was done manually, and each one was a chance for an order to stall or slip.</p></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Speed</span><h3>Orders waited to be noticed</h3><p>Someone had to spot each new order, share it with the writers and agree who would take it. Orders sat unclaimed, or two writers started the same one.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Visibility</span><h3>The board never matched reality</h3><p>Writers were meant to move Trello cards and add notes by hand. Under deadline they didn't, so nobody could see which drafts were out or what customers had asked to change.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Revenue</span><h3>"Pay after the draft" is risky by hand</h3><p>Some packages let customers pay after the first draft. Done manually, one slip means a finished resume goes out unpaid, or a paying customer waits for a file nobody sent.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">My solution</p>
+      <h2 class="section-title">One record, <span class="grad">every tool in sync.</span></h2>
+      <p class="section-sub" style="font-size:16px;">The Rails app records every step of an order. Slack, Trello, email and Stripe follow it through background jobs. One rule shaped the build:</p>
+      <p class="cs-rule">Writers write. The system does the admin.</p>
+      <p class="section-sub" style="font-size:16px;">The team kept the tools they already used. The automation came to them, instead of asking them to learn a new dashboard.</p>
+    </div>
+    <ol class="flow-list reveal">
+      <li><b>01</b><span><strong>Buyer places an order.</strong> They arrive from the WordPress site, pick a package in the Next.js app and fill in the career questionnaire. Some packages are paid up front through Stripe.</span></li>
+      <li><b>02</b><span><strong>Order is saved.</strong> The Rails API stores it in Heroku Postgres and queues background jobs in Sidekiq, so the buyer never waits on Slack or Trello.</span></li>
+      <li><b>03</b><span><strong>Slack alert and Trello card.</strong> Within seconds, an alert is posted in the writers' Slack channel and a Trello card is created in <em>To Do</em> with the buyer's details, the package and every questionnaire answer.</span></li>
+      <li><b>04</b><span><strong>Writer claims the order.</strong> A writer clicks <em>Claim</em> on the alert. The click is verified with Slack's signing secret, the order is locked to that writer, and the card moves to <em>In Progress</em>.</span></li>
+      <li><b>05</b><span><strong>Writer uploads the draft.</strong> A Sidekiq job stamps a watermark on the PDF, and the upload is added to the card as a comment.</span></li>
+      <li><b>06</b><span><strong>Buyer receives the draft.</strong> An email delivers the watermarked draft and, on pay-after-draft packages, a Stripe payment link.</span></li>
+      <li><b>07</b><span><strong>Revisions, if needed.</strong> The buyer asks for changes, the writer uploads a new draft, and steps 5 and 6 repeat until the buyer approves. Each round is logged on the card.</span></li>
+      <li><b>08</b><span><strong>Approve, pay, deliver.</strong> The buyer approves and pays. The clean, unwatermarked copy is emailed automatically and the card moves to <em>Done</em>.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Benefits to the business</p><h2 class="section-title">What the client <span class="grad">gets from it.</span></h2></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Speed</span><h3>Orders picked up almost immediately</h3><p>New orders reach every available writer in seconds, and the first to click Claim takes it, like a marketplace.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Team</span><h3>No duplicated work</h3><p>One click locks an order to one writer, so two people never work on the same resume.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Visibility</span><h3>A board the owner can trust</h3><p>Every Trello card shows the order's real stage and its full history, without anyone maintaining it.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Writers</span><h3>Time goes into writing</h3><p>Writers never move cards, send emails, attach files or chase payments. They claim, write and upload.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Revenue</span><h3>No free work, no forgotten deliveries</h3><p>Drafts stay watermarked until payment, and the final copy goes out the moment the customer pays.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Pricing</span><h3>Flexible packages, same flow</h3><p>Pay-up-front and pay-after-draft packages run through the same automated flow. The rule is a setting on the package.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="mini-stats featured-stats reveal">
+      <div class="mini-stat"><b>Seconds</b><span>from an order being placed to the Slack alert</span></div>
+      <div class="mini-stat"><b>1 click</b><span>for a writer to claim an order</span></div>
+      <div class="mini-stat"><b>3</b><span>Trello stages, To Do → In Progress → Done, all moved automatically</span></div>
+      <div class="mini-stat"><b>0</b><span>manual steps for writers to deliver drafts, bill or update the board</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:40px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">One order, <span class="grad">step by step.</span></h2>
+    <p class="section-sub">The buyer and the writer each do only their part. Everything else is automatic: the Rails API records every step, and Sidekiq jobs on Heroku update Slack, Trello, email and Stripe.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/topsphere-workflow.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full TopSphere Resume workflow diagram"><img src="assets/work/topsphere-workflow.svg" alt="TopSphere Resume workflow in 8 steps: buyer places an order, order is saved, Slack alert and Trello card, writer claims the order, writer uploads the draft, buyer receives the watermarked draft with a payment link, revisions if needed, then approve, pay and deliver the clean copy" width="1720" height="900" style="aspect-ratio:1720 / 900"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section section-tint" style="padding-bottom:56px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="section-title">How the pieces <span class="grad">fit together.</span></h2>
+    <p class="section-sub">WordPress for marketing and the blog, a Next.js ordering app, and a Ruby on Rails API as the single source of truth, backed by Heroku Postgres. Sidekiq workers on Redis talk to Slack, Trello, email and Stripe, so no outside service can slow down or break a customer's order.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/topsphere-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full TopSphere Resume architecture diagram"><img src="assets/work/topsphere-architecture.svg" alt="TopSphere Resume architecture: WordPress and Next.js front end, Rails API on Heroku, Sidekiq and Redis background jobs, Slack writer workflow with a verified Claim button, Trello and buyer emails, Stripe payments, Heroku Postgres, hosting and operations" width="1720" height="820" style="aspect-ratio:1720 / 820"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Key decisions</p><h2 class="section-title">Trade-offs, <span class="grad">written down.</span></h2></div>
+    <div class="grid-2">
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Slack and Trello</span><span class="hero-note">over</span><span class="over">A new admin dashboard</span></div><p>The writers already lived in Slack and Trello. Bringing the automation to those tools meant nobody had to learn new software, and the team used it from day one.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Rails as the source of truth</span><span class="hero-note">over</span><span class="over">Status kept in each tool</span></div><p>Slack and Trello only mirror what the Rails app records, so they can never disagree with the real order.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Sidekiq background jobs</span><span class="hero-note">over</span><span class="over">Calling APIs during the request</span></div><p>Slack, Trello, email and watermarking run as jobs. A slow or failed third-party call never blocks a customer's checkout, and failed jobs retry on their own.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Watermark, then deliver clean</span><span class="hero-note">over</span><span class="over">Trusting customers to pay</span></div><p>Pay-after-draft packages are safe for the business: the buyer sees a watermarked draft, and the clean copy is only sent once payment clears.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">WordPress + Next.js</span><span class="hero-note">over</span><span class="over">One app for everything</span></div><p>The client's team edits the marketing site and blog in WordPress without a developer, while the ordering flow stays fast and fully under code control.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Payment rule per package</span><span class="hero-note">over</span><span class="over">Separate code paths</span></div><p>Up front or after the draft is a setting on each package, so new packages don't need new code.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">Security and reliability</p>
+      <h2 class="section-title">Safe to run <span class="grad">a business on.</span></h2>
+      <ul class="ticks" style="margin-top:20px;"><li>Payments handled by Stripe, so card details never touch the app's servers</li><li>Every Slack Claim click verified with Slack's signing secret</li><li>Drafts watermarked until the customer has paid</li><li>Background jobs retried automatically if Slack, Trello or email have a short outage</li></ul>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Stack</p>
+      <h2 class="section-title">Built on <span class="grad">proven tools.</span></h2>
+      <p class="section-sub" style="font-size:16px;">A Rails monolith with background jobs, hosted on Heroku, kept the platform simple to run for a small team while handling every order automatically.</p>
+      <div class="cs-chips"><span class="chip">Ruby on Rails</span><span class="chip">Next.js</span><span class="chip">WordPress</span><span class="chip">Sidekiq</span><span class="chip">Redis</span><span class="chip">Heroku Postgres</span><span class="chip">Heroku</span><span class="chip">Stripe</span><span class="chip">Slack API</span><span class="chip">Trello API</span><span class="chip">Transactional email</span><span class="chip">PDF watermarking</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <h2>Want a workflow that runs itself?<br><span class="grad">Let's talk.</span></h2>
+    <p class="lead">I build web apps and automations that connect your product with the tools your team already uses.</p>
+    <div class="hero-ctas">
+      <a href="mailto:junaidiqbalshah011@gmail.com" class="btn btn-primary btn-lg">Email me <span aria-hidden="true">→</span></a>
+      <a href="index.html#work" class="btn btn-ghost btn-lg">See more work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Junaid Iqbal</span>
+    <span>Lahore, Pakistan · Remote · <a href="mailto:junaidiqbalshah011@gmail.com">junaidiqbalshah011@gmail.com</a></span>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Diagram"><button class="lightbox-close" aria-label="Close">×</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>

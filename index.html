@@ -221,59 +221,84 @@
       <h2 class="section-title">Systems I've built <span class="grad">and run in production.</span></h2>
     </div>
     <div class="slider-controls">
-      <span class="slider-hint">6 projects · scroll or use the arrows</span>
+      <span class="slider-hint">8 projects · scroll or use the arrows</span>
       <button class="round-btn" data-slide="prev" aria-label="Previous project"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button class="round-btn primary" data-slide="next" aria-label="Next project"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
+  <div class="container work-filters reveal" role="group" aria-label="Filter projects by type">
+    <button class="filter-btn" data-filter="all" aria-pressed="true">All <span>8</span></button>
+    <button class="filter-btn" data-filter="ai" aria-pressed="false">Artificial Intelligence <span>5</span></button>
+    <button class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack Development <span>3</span></button>
+    <button class="filter-btn" data-filter="data" aria-pressed="false">Data Engineering <span>3</span></button>
+    <button class="filter-btn" data-filter="infra" aria-pressed="false">Cloud Infrastructure <span>2</span></button>
+  </div>
   <div class="slider" data-slider role="region" aria-roledescription="carousel" aria-label="Selected work" tabindex="0">
-      <article class="work-card" aria-roledescription="slide" aria-label="1 of 6">
+      <article class="work-card" data-cat="ai infra" aria-roledescription="slide" aria-label="1 of 8">
+        <a class="vis-frame media-zoom" href="assets/work/travelai-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/travelai-architecture.svg" alt="TravelAI architecture: ingress and edge, compute AI and policy, fail-closed event transport, ingestion compiler, storage and audit vault, audit window and a Step Functions backfill" loading="lazy" width="1880" height="1010" style="aspect-ratio:1880 / 1010"><span class="zoom-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View full diagram</span></a>
+        <span class="tag">1/8</span>
+        <h3>TravelAI: governed memory for AI travel agents</h3>
+        <p class="body">AWS infrastructure for a travel platform where AI agents read a traveler's profile through MCP, every write passes a consent check, and every AI decision lands in a tamper-proof audit vault for GDPR and the EU AI Act.</p>
+        <ul class="ticks"><li>7 architecture layers, from the edge to the audit vault</li><li>Consent checks on every write with Verified Permissions</li><li>Profile reads from Redis in under 1ms</li><li>365-day event retention on Kinesis, so there are no audit gaps</li><li>2 deployment patterns: consumer and in-account enterprise</li></ul>
+        <p class="stack">AWS ECS Fargate · Amazon Bedrock · MCP · Verified Permissions · Kinesis · Aurora · Redis · S3 Object Lock · KMS</p>
+        <a href="travelai.html" class="work-link">Read the case study <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="work-card" data-cat="ai fullstack infra" aria-roledescription="slide" aria-label="2 of 8">
         <a class="vis-frame media-zoom" href="assets/work/truehours-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/truehours-architecture.svg" alt="TrueHours MVP architecture: edge and identity, ingestion and API, verification and cost coding, clarification loop, approvals and exports, storage and audit vault, observability, synthetic data and outputs" loading="lazy" width="1888" height="1020" style="aspect-ratio:1888 / 1020"><span class="zoom-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View full diagram</span></a>
-        <span class="tag">1/6</span>
+        <span class="tag">2/8</span>
         <h3>TrueHours: AI field-to-payroll verification</h3>
         <p class="body">A product I designed and built. Heavy civil contractors lose money between the job site and payroll: foremen report hours by voice, often in Spanish, and nobody checks them against timecards. TrueHours checks every worker-day against the evidence before it reaches payroll.</p>
         <ul class="ticks"><li>Design rule: AI proposes, rules decide, people approve</li><li>English or Spanish voice reports: Claude on Bedrock extracts facts and ranks ~500 cost codes with pgvector</li><li>Cross-project worker-day checks, SMS clarifications, PM approval under a lock</li><li>Idempotent payroll and ERP exports, hash-chained audit log, 497-case acceptance suite</li></ul>
         <p class="stack">Python · FastAPI · Amazon Bedrock (Claude) · Deepgram · PostgreSQL + pgvector · SQS · ECS Fargate · Terraform · React + TypeScript</p>
         <a href="truehours.html" class="work-link">Read the case study <span aria-hidden="true">→</span></a>
       </article>
-      <article class="work-card" aria-roledescription="slide" aria-label="2 of 6">
+      <article class="work-card" data-cat="fullstack" aria-roledescription="slide" aria-label="3 of 8">
+        <div class="vis-frame media-shot"><div class="shot-bar" aria-hidden="true"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="shot-url">topsphereresume.com</span></div><img src="assets/work/topsphere.jpg" alt="TopSphere Resume homepage: professional resume writing with a free 48-hour resume review" loading="lazy" width="1200" height="750"></div>
+        <span class="tag">3/8</span>
+        <h3>TopSphere Resume: order-to-delivery automation</h3>
+        <p class="body">A freelance build for a US resume-writing business. I built the platform and the automation behind it: orders reach the writers in Slack within seconds, a writer claims one with a click, and Trello, email and Stripe update themselves until the final copy is delivered.</p>
+        <ul class="ticks"><li>Every new order instantly posts a Slack alert and creates a Trello card with the buyer, package and full questionnaire</li><li>Writers claim with a verified one-click Slack button; the card moves To Do → In Progress → Done, with each step added as a comment</li><li>Draft PDFs watermarked by a Sidekiq job and emailed with a Stripe payment link</li><li>Clean final copy sent automatically once the buyer approves and pays</li></ul>
+        <p class="stack">Ruby on Rails · Next.js · WordPress · Sidekiq · Redis · Heroku Postgres · Stripe · Slack API · Trello API</p>
+        <a href="topsphere.html" class="work-link">Read the case study <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="work-card" data-cat="ai data" aria-roledescription="slide" aria-label="4 of 8">
         <a class="vis-frame media-zoom" href="assets/work/sportsbizz-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/sportsbizz-architecture.svg" alt="Sportsbizz pipeline: live ingest, ad detection, tracking and timing, evidence capture, storage and screen-time reporting for sponsors" loading="lazy" width="1600" height="790" style="aspect-ratio:1600 / 790"><span class="zoom-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View full diagram</span></a>
-        <span class="tag">2/6</span>
+        <span class="tag">4/8</span>
         <h3>Sportsbizz: ad extraction from live sports broadcasts</h3>
         <p class="body">Sponsors pay for screen time, but nobody counts it by hand. I built a pipeline for Sportsbizz that watches live broadcasts and extracts every ad shown on screen, so each sponsor appearance becomes a logged, timestamped record.</p>
         <ul class="ticks"><li>Decodes the live feed as it airs and samples frames at a steady rate</li><li>A detection model matches on-screen ads against a library of each sponsor's logos</li><li>One record per sighting, not per frame: start, end, seconds on screen and placement (LED board, shirt, overlay)</li><li>Best frame captured as evidence; screen-time reports per sponsor, per match, as CSV and a dashboard</li></ul>
         <p class="stack">Python · FFmpeg · OpenCV · YOLO object detection · PostgreSQL · Amazon S3 · Docker</p>
       </article>
-      <article class="work-card" aria-roledescription="slide" aria-label="3 of 6">
+      <article class="work-card" data-cat="ai" aria-roledescription="slide" aria-label="5 of 8">
         <a class="vis-frame media-zoom" href="assets/work/mcp-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/mcp-architecture.svg" alt="Enterprise MCP server: LLM agents call tools through an ALB into a FastAPI server on ECS Fargate, which checks caller identity, schema, role and rate limit before the tool router reaches PostgreSQL or cloud storage; rejected calls get a structured error and every call is logged to CloudWatch" loading="lazy" width="1640" height="790" style="aspect-ratio:1640 / 790"><span class="zoom-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View full diagram</span></a>
-        <span class="tag">3/6</span>
+        <span class="tag">5/8</span>
         <h3>Enterprise MCP server and AI automation engine</h3>
         <p class="body">An MCP server in Python (FastAPI) that lets LLM agents query internal PostgreSQL databases and cloud storage, without handing them the keys to everything.</p>
         <ul class="ticks"><li>Strict Pydantic validation on every tool call</li><li>Role-based execution guards and rate limiting</li><li>Containerized on ECS Fargate behind an ALB</li></ul>
         <p class="stack">Python · FastAPI · MCP · PostgreSQL · AWS ECS</p>
       </article>
-      <article class="work-card" aria-roledescription="slide" aria-label="4 of 6">
+      <article class="work-card" data-cat="data" aria-roledescription="slide" aria-label="6 of 8">
         <div class="vis-frame" aria-hidden="true"><div class="vis"><p class="vis-label">migration · app A + app B → one database</p><pre>App A users      ██████████  migrated   ✓
 App B users      ██████████  migrated   ✓
 Subscriptions    ██████████  validated  ✓
 Payment history  ██████████  validated  ✓</pre><p class="vis-ok">● 1M+ records · 0 minutes of downtime</p></div></div>
-        <span class="tag">4/6</span>
+        <span class="tag">6/8</span>
         <h3>Merging two publishers into one database</h3>
         <p class="body">A digital publishing company acquired another article platform and wanted both businesses to run on a single database. I led the migration: users, active subscriptions and payment history from both apps moved into one Amazon RDS (PostgreSQL) schema, with zero downtime for either product.</p>
         <ul class="ticks"><li>Mapping: brought both apps’ users, subscriptions and payment records onto one shared schema</li><li>Validation pipelines: custom Python transforms with checks at every stage, so every record matched after the move</li><li>Billing and sign-in: third-party billing and identity providers integrated, with event-driven sync over SQS and SNS and secure single sign-on</li><li>Speed: query-plan analysis, new indexes and Redis caching took p95 queries from 450ms to 65ms and cut database reads by 60%</li><li>Safety net: 90%+ Pytest coverage on the financial workflows</li></ul>
         <p class="stack">Python · Django · FastAPI · Amazon RDS (PostgreSQL) · Redis / ElastiCache · SQS · SNS · Pytest</p>
       </article>
-      <article class="work-card" aria-roledescription="slide" aria-label="5 of 6">
+      <article class="work-card" data-cat="fullstack" aria-roledescription="slide" aria-label="7 of 8">
         <div class="vis-frame media-shot"><div class="shot-bar" aria-hidden="true"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="shot-url">healthwire.pk</span></div><img src="assets/work/healthwire.jpg" alt="Healthwire homepage: order medicines and book lab tests" loading="lazy" width="1200" height="750"></div>
-        <span class="tag">5/6</span>
+        <span class="tag">7/8</span>
         <h3>Healthwire: pharmacy and e-health platform</h3>
         <p class="body">Healthwire connects patients in Pakistan with doctors, lab tests and online pharmacies. Working fully remote, I sat between product and engineering: I turned business requirements into backend services for the core e-health features, and helped the platform through a major re-architecture without disrupting it.</p>
         <ul class="ticks"><li>Pharmacy module: led it from the ground up, from the data model to the APIs the apps use</li><li>Re-architecture: moved legacy code to clean architecture and domain-driven design, so it became easier to change and faster to run</li><li>Faster data access: a more efficient API query approach and tuned database queries made patient lookups 35% faster</li><li>Secure APIs: token auth and role-based access shared by the web and mobile apps</li><li>Team practices: helped set better engineering standards across a remote team</li></ul>
         <p class="stack">Ruby on Rails · Python · REST APIs · Token auth and RBAC · Clean architecture · Domain-driven design</p>
       </article>
-      <article class="work-card" aria-roledescription="slide" aria-label="6 of 6">
+      <article class="work-card" data-cat="ai data" aria-roledescription="slide" aria-label="8 of 8">
         <div class="vis-frame media-shot"><div class="shot-bar" aria-hidden="true"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="shot-url">caseharbor · medical chronology</span></div><img src="assets/work/caseharbor-review.svg" alt="CaseHarbor review screen with sample data: classified case records on the left, an AI-drafted treatment timeline on the right with approve and edit buttons" loading="lazy" width="1200" height="750"></div>
-        <span class="tag">6/6</span>
+        <span class="tag">8/8</span>
         <h3>CaseHarbor: AI medical chronologies for law firms</h3>
         <p class="body">Paralegals at personal injury firms read hundreds of pages of medical records for every case to build a treatment timeline by hand. I built the AI pipeline that writes the first draft, so they review it instead of retyping it.</p>
         <ul class="ticks"><li>Extraction: OCR plus LLM classification turns records and filings into structured case data</li><li>Chronology generator: a dated treatment timeline built from hundreds of pages</li><li>Pipeline: S3 uploads, SQS queues, Lambda workers, LLM calls with retries, CloudWatch alerts</li><li>Guardrails: schema-validated output and human review before anything is saved</li></ul>
