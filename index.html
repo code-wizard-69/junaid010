@@ -8,12 +8,42 @@
 <meta property="og:title" content="Junaid Iqbal · Full Stack, AI and Data Engineer">
 <meta property="og:description" content="Full stack engineer with 5+ years in JavaScript, Ruby on Rails and Python, now building AI agents, MCP servers, data pipelines and frontier-model benchmarks.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://junaidiqbalshah.netlify.app/">
+<meta property="og:url" content="https://junaidiqbalshah.netlify.app/">
+<meta property="og:site_name" content="Junaid Iqbal">
+<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Junaid Iqbal: full stack engineer building AI agents and data pipelines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Junaid Iqbal · Full Stack, AI and Data Engineer">
+<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-image.png">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Junaid Iqbal",
+  "url": "https://junaidiqbalshah.netlify.app/",
+  "image": "https://junaidiqbalshah.netlify.app/assets/og-image.png",
+  "jobTitle": "Senior Full Stack, AI and Data Engineer",
+  "description": "Full stack engineer with 5+ years in JavaScript, Ruby on Rails and Python, now building AI agents, MCP servers, data pipelines and frontier-model benchmarks.",
+  "email": "mailto:junaidiqbalshah011@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of the Punjab" },
+  "worksFor": { "@type": "Organization", "name": "Toptal" },
+  "knowsAbout": ["Python", "FastAPI", "Django", "Ruby on Rails", "JavaScript", "TypeScript", "React", "Node.js", "Model Context Protocol (MCP)", "LLM agents", "RAG", "Amazon Bedrock", "AWS", "Apache Kafka", "Amazon Kinesis", "PySpark", "Apache Airflow", "PostgreSQL", "Terraform", "LLM evaluation", "SWE-bench"],
+  "sameAs": [
+    "https://www.linkedin.com/in/junaid-iqbal-4b0037215/",
+    "https://github.com/code-wizard-69"
+  ]
+}
+</script>
 </head>
 <body>
 <a href="#main" class="sr-only">Skip to content</a><header class="nav">
@@ -33,7 +63,7 @@
 <section class="hero" id="top">
   <div class="hero-inner">
     <a href="#contact" class="pill reveal"><span class="dot" aria-hidden="true"></span>Available for contract and full-time roles<span aria-hidden="true">›</span></a>
-    <h1 class="reveal">Full stack engineer,<br><span class="grad">now building AI agents and data pipelines.</span></h1>
+    <h1 class="reveal"><span class="hero-name">Junaid Iqbal<span class="sr-only">, </span></span>Full stack engineer,<br><span class="grad">now building AI agents and data pipelines.</span></h1>
     <p class="lead reveal">5+ years shipping products with JavaScript, Ruby on Rails and Python. For the past 1.5 years I've been building MCP servers, LLM agents and streaming data systems on AWS, and training models on SWE-bench and CWE tasks.</p>
     <div class="hero-ctas reveal">
       <a href="#contact" class="btn btn-primary btn-lg">Start a project <span aria-hidden="true">→</span></a>
@@ -187,9 +217,8 @@
         <span class="tag">2/6</span>
         <h3>Sportsbizz: ad extraction from live sports broadcasts</h3>
         <p class="body">Sponsors pay for screen time, but nobody counts it by hand. I built a pipeline for Sportsbizz that watches live broadcasts and extracts every ad shown on screen, so each sponsor appearance becomes a logged, timestamped record.</p>
-        <ul class="ticks"><li>Reads the live broadcast feed as it airs</li><li>Detects and extracts every ad displayed on screen</li><li>Logs each appearance with its timestamp and a captured frame</li></ul>
-        <!-- TODO: add how it detects ads, one result with a number, and the tech stack. -->
-        
+        <ul class="ticks"><li>Decodes the live feed as it airs and samples frames at a steady rate</li><li>A detection model matches on-screen ads against a library of each sponsor's logos</li><li>One record per sighting, not per frame: start, end, seconds on screen and placement (LED board, shirt, overlay)</li><li>Best frame captured as evidence; screen-time reports per sponsor, per match, as CSV and a dashboard</li></ul>
+        <p class="stack">Python · FFmpeg · OpenCV · YOLO object detection · PostgreSQL · Amazon S3 · Docker</p>
       </article>
       <article class="work-card" aria-roledescription="slide" aria-label="3 of 6">
         <a class="vis-frame media-zoom" href="assets/work/mcp-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/mcp-architecture.svg" alt="Enterprise MCP server: LLM agents call tools through an ALB into a FastAPI server on ECS Fargate, which checks caller identity, schema, role and rate limit before the tool router reaches PostgreSQL or cloud storage; rejected calls get a structured error and every call is logged to CloudWatch" loading="lazy" width="1640" height="790" style="aspect-ratio:1640 / 790"><span class="zoom-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View full diagram</span></a>
@@ -318,7 +347,6 @@ Payment history  ██████████  validated  ✓</pre><p class="v
           <figcaption><span class="avatar" aria-hidden="true">MK</span><span><b>Muhammad Hassan Khan</b><small>Software Engineer · Worked with Junaid at Healthwire</small></span></figcaption>
         </div>
       </figure>
-      <!-- TODO: add real recommendations from Angelina Azahva (their actual words, role and company). -->
   </div>
   <div class="container slider-controls rec-controls">
     <button class="round-btn" data-slide="prev" aria-label="Previous recommendation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>

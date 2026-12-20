@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Junaid Iqbal - CV</title>
+<!--
+  Source for assets/Junaid_Iqbal_CV.pdf. Content mirrors index.html.
+  Rebuild the PDF with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+    --print-to-pdf=assets/Junaid_Iqbal_CV.pdf cv/Junaid_Iqbal_CV.html
+  Kept ATS-safe on purpose: one column, real text, standard headings, system fonts, no tables or icons.
+-->
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  :root { --ink: #16202E; --muted: #4A5566; --navy: #1E3A5F; --teal: #2CC4B4; --rule: #C9D3DF; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.38; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* On screen: show it as an A4 sheet instead of an edge-to-edge page. Print ignores this. */
+  @media screen {
+    html { background: #E8ECF1; }
+    body { width: 210mm; min-height: 297mm; margin: 32px auto; padding: 12mm 14mm; background: #fff; box-shadow: 0 1px 3px rgba(16,24,40,.08), 0 12px 32px rgba(16,24,40,.12); border-radius: 2px; }
+  }
+
+  header { text-align: center; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 2px solid var(--teal); }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: 1.5px; color: var(--navy); }
+  .headline { margin: 3px 0 5px; font-size: 11pt; font-weight: bold; color: var(--muted); letter-spacing: .3px; }
+  .contact { margin: 1px 0 0; font-size: 9pt; color: var(--muted); }
+  .contact a { color: inherit; text-decoration: none; }
+
+  h2 { margin: 12px 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--rule); font-size: 10.2pt; letter-spacing: 1.2px; text-transform: uppercase; color: var(--navy); }
+  p { margin: 0; }
+  ul { margin: 3px 0 0; padding-left: 14px; }
+  li { margin: 2px 0; padding-left: 2px; break-inside: avoid; }
+  li::marker { color: var(--navy); }
+
+  .role { margin-top: 8px; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: bold; font-size: 10.2pt; break-after: avoid; }
+  .role-head .date { font-size: 9.2pt; font-weight: normal; color: var(--muted); white-space: nowrap; }
+  .role-sub { font-size: 9.2pt; color: var(--muted); break-after: avoid; }
+
+  .skills p { margin: 2.5px 0; }
+  .skills b { color: var(--navy); }
+
+  .proj { margin-top: 7px; break-inside: avoid; }
+  .proj-title { font-weight: bold; font-size: 10pt; color: var(--ink); }
+  .proj-title span { font-weight: normal; color: var(--muted); }
+  .stack { margin-top: 2px; padding-left: 16px; font-size: 8.9pt; color: var(--muted); }
+  .stack b { font-weight: bold; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<header>
+<h1>JUNAID IQBAL</h1>
+<p class="headline">Senior Full Stack, AI and Data Engineer</p>
+<p class="contact">Lahore, Pakistan (Remote) | +92 304 0146886 | <a href="mailto:junaidiqbalshah011@gmail.com">junaidiqbalshah011@gmail.com</a></p>
+<p class="contact"><a href="https://www.linkedin.com/in/junaid-iqbal-4b0037215/">linkedin.com/in/junaid-iqbal-4b0037215</a> | <a href="https://github.com/code-wizard-69">github.com/code-wizard-69</a></p>
+</header>
+
+<h2>Professional Summary</h2>
+<p>Full stack engineer with 5+ years shipping products with Python, JavaScript and Ruby on Rails. For the past 1.5 years, focused on AI and data systems: Model Context Protocol (MCP) servers, LLM tool-calling agents and RAG pipelines on Amazon Bedrock and the Claude API, real-time Kafka and Kinesis pipelines on AWS, and SWE-bench and CWE benchmark tasks for frontier-model training and evaluation. Led a zero-downtime migration of 1M+ records, cut p95 query time from 450ms to 65ms, and owns systems end to end, from schema and infrastructure to UI and production monitoring.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, JavaScript, TypeScript, Ruby, Java, SQL</p>
+  <p><b>Backend and APIs:</b> FastAPI, Django, Django REST Framework, Ruby on Rails, Node.js, REST APIs, GraphQL, Microservices, AsyncIO, Celery, Pydantic, Webhooks, Clean Architecture, Domain-Driven Design</p>
+  <p><b>Frontend and Mobile:</b> React, React Native</p>
+  <p><b>AI and Agents:</b> Model Context Protocol (MCP), LLM Tool-Calling Agents, RAG Pipelines, Anthropic Claude API, OpenAI API, Amazon Bedrock, Bedrock Guardrails, LangChain, Pinecone, pgvector, AWS Textract, Deepgram</p>
+  <p><b>LLM Benchmarks and Evaluation:</b> SWE-bench Style Tasks, CWE Security Tasks, OSV, GitHub Security Advisories, NVD, Dockerized Task Environments, pass@k Evaluation, Failure-Mode Analysis</p>
+  <p><b>Data Engineering:</b> Apache Kafka, Amazon Kinesis Data Streams, Kinesis Data Firehose, PySpark, Apache Airflow, ETL/ELT, Parquet, S3 Data Lakes, Schema Validation</p>
+  <p><b>Databases and Caching:</b> PostgreSQL, MySQL, MongoDB, DynamoDB, Amazon RDS, Aurora PostgreSQL, Redis, Amazon ElastiCache, Amazon Athena, AWS Glue Data Catalog</p>
+  <p><b>AWS:</b> ECS Fargate, ECR, Lambda, API Gateway, Application Load Balancer, SQS, SNS, EventBridge, Step Functions, AWS Batch, S3, S3 Object Lock, CloudFront</p>
+  <p><b>Security and Observability:</b> AWS IAM, Secrets Manager, KMS, AWS Shield, AWS WAF, Verified Permissions (Cedar), Auth0, RBAC, Token Auth, CloudWatch, AWS X-Ray</p>
+  <p><b>DevOps and Practices:</b> Docker, Terraform, GitHub Actions, AWS CodePipeline, CI/CD, Git, Linux/Unix, Pytest, TDD, BDD</p>
+</div>
+
+<h2>Professional Experience</h2>
+
+<div class="role">
+  <div class="role-head"><span>Senior Backend and Cloud Data Engineer (Contract), Toptal</span><span class="date">Apr 2025 – Present</span></div>
+  <p class="role-sub">Remote</p>
+  <ul>
+    <li>Built asynchronous microservices on AWS ECS Fargate and FastAPI, cutting API latency by 45% and handling a 500% traffic surge.</li>
+    <li>Built custom MCP servers in Python (FastAPI) that let LLM agents query internal PostgreSQL databases and cloud storage, with Pydantic validation on every tool call, role-based execution guards, rate limiting and CloudWatch logging.</li>
+    <li>Built the AI document extraction and medical-chronology pipeline for a legal case management platform: AWS Textract OCR and LLM classification on Amazon Bedrock (Claude), with S3, SQS and Lambda workers, retries, schema-validated output and human review before saving.</li>
+    <li>Built real-time streaming pipelines with Apache Kafka and Amazon Kinesis, and PySpark batch jobs over S3 data lakes.</li>
+    <li>Automated CI/CD with Docker, Amazon ECR and GitHub Actions, cutting release effort by 80%.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-head"><span>Senior Software Engineer, Devsinc</span><span class="date">Mar 2024 – Mar 2025</span></div>
+  <p class="role-sub">Lahore, Pakistan</p>
+  <ul>
+    <li>Led a zero-downtime migration of 1M+ records after a digital publisher acquired another article platform, merging both apps' users, active subscriptions and payment history into one Amazon RDS (PostgreSQL) schema.</li>
+    <li>Built custom Python transformation and validation pipelines with checks at every stage, so every record matched after the move.</li>
+    <li>Integrated third-party billing and identity providers with event-driven sync over Amazon SQS and SNS, plus single sign-on (SSO).</li>
+    <li>Used query-plan analysis, new indexes and Redis (ElastiCache) caching to cut p95 query time from 450ms to 65ms and database reads by 60%.</li>
+    <li>Reached 90%+ Pytest coverage on financial workflows (Python, Django, FastAPI).</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-head"><span>Software Engineer, Devsinc</span><span class="date">Jul 2022 – Mar 2024</span></div>
+  <p class="role-sub">Lahore, Pakistan</p>
+  <ul>
+    <li>Built core services with Django REST Framework and Node.js for enterprise SaaS clients.</li>
+    <li>Built Celery and Redis background jobs for image processing and PDF generation.</li>
+    <li>Hardened legacy APIs and set up AWS IAM and Secrets Manager policies.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <div class="role-head"><span>Associate Software Engineer, Healthwire.pk</span><span class="date">Mar 2021 – Jun 2022</span></div>
+  <p class="role-sub">Lahore, Pakistan (Remote)</p>
+  <ul>
+    <li>Turned business requirements into backend services for core e-health features (doctors, lab tests, online pharmacy) and supported a major platform re-architecture without disruption.</li>
+    <li>Led the pharmacy module from the ground up, from the data model to the APIs used by the web and mobile apps (Ruby on Rails, Python).</li>
+    <li>Moved legacy code to clean architecture and domain-driven design, making it easier to change and faster to run.</li>
+    <li>Made patient lookups 35% faster with a more efficient API query approach and tuned database queries.</li>
+    <li>Built token authentication and role-based access control (RBAC) shared by the web and mobile apps.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+
+<div class="proj">
+  <p class="proj-title">Arnon: AI field-to-payroll verification <span>(product I designed and built)</span></p>
+  <ul>
+    <li>Checks every worker-day reported by heavy civil foremen against timecards and evidence before it reaches payroll. Design rule: AI proposes, rules decide, people approve.</li>
+    <li>English or Spanish voice reports: Claude on Amazon Bedrock extracts facts and ranks ~500 cost codes with pgvector; Deepgram for speech-to-text.</li>
+    <li>Cross-project worker-day checks, SMS clarifications, PM approval under a lock, idempotent payroll and ERP exports, hash-chained audit log and a 497-case acceptance suite.</li>
+  </ul>
+  <p class="stack"><b>Stack:</b> Python, FastAPI, Amazon Bedrock (Claude), Deepgram, PostgreSQL, pgvector, SQS, ECS Fargate, Terraform, React, TypeScript</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">TravelAI: governed memory for AI travel agents <span>(AWS architecture and infrastructure)</span></p>
+  <ul>
+    <li>AWS platform where AI agents read a traveler's profile through MCP, every write passes a consent check, and every AI decision lands in a tamper-proof audit vault for GDPR and the EU AI Act.</li>
+    <li>Seven layers from edge to audit vault: fail-closed Kinesis backbone with 365-day retention, Verified Permissions (Cedar) for attribute-level access, sub-millisecond profile reads from Redis, and GDPR erasure through KMS crypto-shredding. Deploys as consumer cloud or inside an enterprise partner's own AWS account.</li>
+  </ul>
+  <p class="stack"><b>Stack:</b> ECS Fargate, Amazon Bedrock, Verified Permissions, Kinesis, Firehose, Aurora PostgreSQL, Redis, S3 Object Lock, KMS, Athena, Glue, Shield, WAF, Auth0</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">LLM benchmarks and training data <span>(several AI companies, confidential)</span></p>
+  <ul>
+    <li>Built SWE-bench style software tasks, CWE security tasks and model evaluation pipelines aimed at problems current frontier models cannot solve (target: pass@3 = 0), with grading that cannot be gamed.</li>
+    <li>CWE pipeline: sources real vulnerabilities from OSV, drafts the task from GHSA advisories with an LLM, verifies severity and OWASP category against NVD, builds Dockerized environments with PoC and variant exploits plus regression tests, and analyses every failed model trial.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="role-head" style="font-weight:normal"><span><b>Bachelor of Science in Computer Science (BSCS)</b>, University of the Punjab, Lahore</span><span class="date">2017 – 2021</span></div>
+
+</body>
+</html>
