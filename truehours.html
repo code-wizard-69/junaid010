@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arnon case study · Junaid Iqbal</title>
-<meta name="description" content="How I designed and built Arnon: an AI product that checks every construction field hour against the evidence before it reaches payroll. Problem, solution, architecture and business benefits.">
-<meta property="og:title" content="Arnon case study · Junaid Iqbal">
-<meta property="og:description" content="How I designed and built Arnon: an AI product that checks every construction field hour against the evidence before it reaches payroll. Problem, solution, architecture and business benefits.">
+<title>TrueHours case study · Junaid Iqbal</title>
+<meta name="description" content="How I designed and built TrueHours: an AI product that checks every construction field hour against the evidence before it reaches payroll. Problem, solution, architecture and business benefits.">
+<meta property="og:title" content="TrueHours case study · Junaid Iqbal">
+<meta property="og:description" content="How I designed and built TrueHours: an AI product that checks every construction field hour against the evidence before it reaches payroll. Problem, solution, architecture and business benefits.">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://junaidiqbalshah.netlify.app/arnon.html">
-<meta property="og:url" content="https://junaidiqbalshah.netlify.app/arnon.html">
+<link rel="canonical" href="https://junaidiqbalshah.netlify.app/truehours.html">
+<meta property="og:url" content="https://junaidiqbalshah.netlify.app/truehours.html">
 <meta property="og:site_name" content="Junaid Iqbal">
-<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-arnon.png">
+<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-truehours.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arnon case study: AI field-to-payroll verification">
+<meta property="og:image:alt" content="TrueHours case study: AI field-to-payroll verification">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arnon case study · Junaid Iqbal">
-<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-arnon.png">
+<meta name="twitter:title" content="TrueHours case study · Junaid Iqbal">
+<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-truehours.png">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,8 +43,8 @@
   <div class="container">
     <a href="index.html#work" class="hero-note">← Back to portfolio</a>
     <p class="eyebrow" style="margin-top:28px;">Case study · AI product for construction payroll</p>
-    <h1>Arnon: <span class="grad">every field hour checked before it reaches payroll.</span></h1>
-    <p class="lead">A product I designed and built for heavy civil contractors. Foremen report their crew's day by voice, in English or Spanish. Arnon turns that report into structured hours and cost codes, checks every worker-day against the evidence, asks the foreman when something doesn't add up, and sends only approved records to payroll.</p>
+    <h1>TrueHours: <span class="grad">every field hour checked before it reaches payroll.</span></h1>
+    <p class="lead">A product I designed and built for heavy civil contractors. Foremen report their crew's day by voice, in English or Spanish. TrueHours turns that report into structured hours and cost codes, checks every worker-day against the evidence, asks the foreman when something doesn't add up, and sends only approved records to payroll.</p>
     <div class="meta"><div><span>My role</span><p>Product design, architecture and full build</p></div><div><span>Users</span><p>Foremen, project managers and payroll / finance</p></div><div><span>Status</span><p>MVP, tested end to end on synthetic project data</p></div><div><span>Core stack</span><p>FastAPI · Bedrock (Claude) · pgvector · ECS Fargate</p></div></div>
   </div>
 </section>
@@ -66,7 +66,7 @@
     <div class="reveal">
       <p class="eyebrow">My solution</p>
       <h2 class="section-title">A verification layer <span class="grad">between field and payroll.</span></h2>
-      <p class="section-sub" style="font-size:16px;">Arnon sits between the foreman's report and the payroll run. One design rule shapes everything:</p>
+      <p class="section-sub" style="font-size:16px;">TrueHours sits between the foreman's report and the payroll run. One design rule shapes everything:</p>
       <p class="cs-rule">AI proposes, rules decide, people approve.</p>
       <p class="section-sub" style="font-size:16px;">The language model only extracts facts and suggests cost codes. Deterministic rules decide what passes, so every result can be explained and tested. A project manager approves before anything is exported.</p>
     </div>
@@ -92,7 +92,7 @@
       <article class="mini-card reveal"><span class="mono-tag">Audit</span><h3>Every paid hour is traceable</h3><p>Each payroll line traces back to the voice report, the evidence, the clarification and the approver, in an append-only, hash-chained log. A disputed hour can be answered straight from the record.</p></article>
       <article class="mini-card reveal"><span class="mono-tag">Finance</span><h3>Safe, repeatable exports</h3><p>Payroll and ERP exports are idempotent: re-running one never pays an hour twice. Nothing reaches payroll without approval.</p></article>
     </div>
-    <p class="cs-note reveal">Arnon is an MVP tested on synthetic project data. The benefits above are what it is built to deliver; they are not measured results from a customer deployment.</p>
+    <p class="cs-note reveal">TrueHours is an MVP tested on synthetic project data. The benefits above are what it is built to deliver; they are not measured results from a customer deployment.</p>
   </div>
 </section>
 
@@ -114,7 +114,7 @@
     <p class="section-sub">A React field and office app, a FastAPI service and workers on ECS Fargate, PostgreSQL with pgvector as the single source of truth, and an S3 evidence store under Object Lock.</p>
   </div>
   <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
-    <a class="diagram-wrap media-zoom reveal" href="assets/work/arnon-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full Arnon architecture diagram"><img src="assets/work/arnon-architecture.svg" alt="Arnon MVP architecture: edge and identity, ingestion and API, verification and cost coding, clarification loop in English and Spanish, approvals and exports, storage and audit vault, observability, synthetic data and outputs" width="1888" height="1020" style="aspect-ratio:1888 / 1020"><span class="zoom-hint">View full size</span></a>
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/truehours-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full TrueHours architecture diagram"><img src="assets/work/truehours-architecture.svg" alt="TrueHours MVP architecture: edge and identity, ingestion and API, verification and cost coding, clarification loop in English and Spanish, approvals and exports, storage and audit vault, observability, synthetic data and outputs" width="1888" height="1020" style="aspect-ratio:1888 / 1020"><span class="zoom-hint">View full size</span></a>
   </div>
 </section>
 
