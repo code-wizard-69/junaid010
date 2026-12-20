@@ -304,6 +304,11 @@ img { max-width: 100%; display: block; }
 .flow-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .flow-list li { display: flex; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.55; color: #2B3244; }
 .flow-list b { font-family: var(--font-display); color: var(--accent-ink); }
+.flow-list strong { color: var(--ink); font-weight: 600; }
+.cs-rule { margin-top: 18px; padding: 16px 20px; border-left: 3px solid var(--accent); background: #fff; border-radius: 0 12px 12px 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.4px; color: var(--ink); }
+.cs-note { margin-top: 24px; font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 820px; }
+.cs-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.work-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 600; }
 
 /* Reveal on scroll */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }

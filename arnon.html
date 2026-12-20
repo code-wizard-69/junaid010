@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnon case study · Junaid Iqbal</title>
+<meta name="description" content="How I designed and built Arnon: an AI product that checks every construction field hour against the evidence before it reaches payroll. Problem, solution, architecture and business benefits.">
+<meta property="og:title" content="Arnon case study · Junaid Iqbal">
+<meta property="og:description" content="How I designed and built Arnon: an AI product that checks every construction field hour against the evidence before it reaches payroll. Problem, solution, architecture and business benefits.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://junaidiqbalshah.netlify.app/arnon.html">
+<meta property="og:url" content="https://junaidiqbalshah.netlify.app/arnon.html">
+<meta property="og:site_name" content="Junaid Iqbal">
+<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-arnon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arnon case study: AI field-to-payroll verification">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arnon case study · Junaid Iqbal">
+<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-arnon.png">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a><header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Junaid Iqbal, home"><span class="wordmark">Junaid Iqbal<svg class="swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C52 12.5 122 10 198 1.5C124 6 58 7 3 2.6Z" fill="#2CC4B4"/></svg></span></a>
+    <nav class="nav-links" aria-label="Main"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a></nav>
+    <div class="nav-cta">
+      <a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+      <a href="index.html#contact" class="btn btn-primary">Let's talk <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a><a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a><a href="index.html#contact" class="btn btn-primary">Let's talk →</a></nav>
+</header>
+<main id="main">
+<section class="cs-hero">
+  <div class="container">
+    <a href="index.html#work" class="hero-note">← Back to portfolio</a>
+    <p class="eyebrow" style="margin-top:28px;">Case study · AI product for construction payroll</p>
+    <h1>Arnon: <span class="grad">every field hour checked before it reaches payroll.</span></h1>
+    <p class="lead">A product I designed and built for heavy civil contractors. Foremen report their crew's day by voice, in English or Spanish. Arnon turns that report into structured hours and cost codes, checks every worker-day against the evidence, asks the foreman when something doesn't add up, and sends only approved records to payroll.</p>
+    <div class="meta"><div><span>My role</span><p>Product design, architecture and full build</p></div><div><span>Users</span><p>Foremen, project managers and payroll / finance</p></div><div><span>Status</span><p>MVP, tested end to end on synthetic project data</p></div><div><span>Core stack</span><p>FastAPI · Bedrock (Claude) · pgvector · ECS Fargate</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px; padding-bottom:40px;">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">The problem</p><h2 class="section-title">Money leaks between <span class="grad">the job site and payroll.</span></h2>
+    <p class="section-sub" style="max-width:820px;">On a heavy civil job, labor hours travel from the field to payroll through a foreman's end-of-day report, often spoken, often in Spanish, written up by someone else later. Nobody checks those hours against timecards, equipment tickets or the worker's other projects before the money goes out.</p></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Cost</span><h3>Hours paid that nobody verified</h3><p>A worker booked on two jobs the same day, or hours that don't match the timecard, are paid first and noticed later, if ever.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Accuracy</span><h3>Wrong cost codes, wrong job costs</h3><p>With hundreds of cost codes per project, hours land on the wrong line item. Job-cost reports drift from reality, and so do the next bids built on them.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Time</span><h3>Fixes arrive after payroll closes</h3><p>Project managers chase foremen by phone to clear up questions. Disputes surface weeks later, when correcting them means reversals and back-and-forth with finance.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">My solution</p>
+      <h2 class="section-title">A verification layer <span class="grad">between field and payroll.</span></h2>
+      <p class="section-sub" style="font-size:16px;">Arnon sits between the foreman's report and the payroll run. One design rule shapes everything:</p>
+      <p class="cs-rule">AI proposes, rules decide, people approve.</p>
+      <p class="section-sub" style="font-size:16px;">The language model only extracts facts and suggests cost codes. Deterministic rules decide what passes, so every result can be explained and tested. A project manager approves before anything is exported.</p>
+    </div>
+    <ol class="flow-list reveal">
+      <li><b>01</b><span><strong>Report.</strong> The foreman speaks the crew's day into the field app in English or Spanish. The audio, photos and tickets go to a locked evidence store.</span></li>
+      <li><b>02</b><span><strong>Extract.</strong> Deepgram transcribes the audio and Claude on Amazon Bedrock turns it into structured facts: who worked, how long, on what task, with which equipment.</span></li>
+      <li><b>03</b><span><strong>Code.</strong> A cost-code engine ranks ~500 project cost codes with pgvector and suggests the right line item for each hour.</span></li>
+      <li><b>04</b><span><strong>Verify.</strong> Every worker-day is checked against timecards and across all of the worker's projects. Rules and gates flag anything that doesn't reconcile.</span></li>
+      <li><b>05</b><span><strong>Clarify.</strong> Conflicts go back to the foreman as an SMS or voice question in their own language. The answer feeds straight back into verification.</span></li>
+      <li><b>06</b><span><strong>Approve and export.</strong> The project manager signs off under a lock. Only approved records go to payroll and the ERP, and every step lands in a tamper-evident audit log.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Benefits to the business</p><h2 class="section-title">What a contractor <span class="grad">gets from it.</span></h2></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Payroll</span><h3>Pay only for verified hours</h3><p>Every worker-day is checked before payroll, so double-booked workers and hours that don't match the timecard are caught before they cost money.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Job costing</span><h3>Job costs you can bid from</h3><p>Hours land on the right cost code, so job-cost reports reflect what really happened and variance analytics show where a project is drifting.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Project managers</span><h3>Review exceptions, not everything</h3><p>Questions go straight to the foreman's phone. Project managers review a short list of flagged records instead of re-checking every report.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Crews</span><h3>Built for bilingual crews</h3><p>Foremen report the way they already talk, in English or Spanish, by voice. No forms to learn and no translation step in the office.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Audit</span><h3>Every paid hour is traceable</h3><p>Each payroll line traces back to the voice report, the evidence, the clarification and the approver, in an append-only, hash-chained log. A disputed hour can be answered straight from the record.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Finance</span><h3>Safe, repeatable exports</h3><p>Payroll and ERP exports are idempotent: re-running one never pays an hour twice. Nothing reaches payroll without approval.</p></article>
+    </div>
+    <p class="cs-note reveal">Arnon is an MVP tested on synthetic project data. The benefits above are what it is built to deliver; they are not measured results from a customer deployment.</p>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="mini-stats featured-stats reveal">
+      <div class="mini-stat"><b>~500</b><span>cost codes ranked per project with pgvector</span></div>
+      <div class="mini-stat"><b>2</b><span>languages for voice reports and clarifications: English and Spanish</span></div>
+      <div class="mini-stat"><b>497</b><span>acceptance cases across 6 end-to-end scenarios</span></div>
+      <div class="mini-stat"><b>0</b><span>records exported to payroll without a person's approval</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:40px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="section-title">From a foreman's voice <span class="grad">to an approved payroll line.</span></h2>
+    <p class="section-sub">A React field and office app, a FastAPI service and workers on ECS Fargate, PostgreSQL with pgvector as the single source of truth, and an S3 evidence store under Object Lock.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/arnon-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full Arnon architecture diagram"><img src="assets/work/arnon-architecture.svg" alt="Arnon MVP architecture: edge and identity, ingestion and API, verification and cost coding, clarification loop in English and Spanish, approvals and exports, storage and audit vault, observability, synthetic data and outputs" width="1888" height="1020" style="aspect-ratio:1888 / 1020"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Key decisions</p><h2 class="section-title">Trade-offs, <span class="grad">written down.</span></h2></div>
+    <div class="grid-2">
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Rules decide</span><span class="hero-note">over</span><span class="over">The LLM decides</span></div><p>Payroll needs answers you can explain. The model extracts and ranks; deterministic gates decide what passes. Each outcome can be traced and covered by a test.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">pgvector in PostgreSQL</span><span class="hero-note">over</span><span class="over">A separate vector database</span></div><p>Cost codes live next to the facts and allocations they're matched to. One database, one transaction, one backup, fewer moving parts.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Transactional outbox + SQS</span><span class="hero-note">over</span><span class="over">Direct service calls</span></div><p>Each job is written to an outbox in the same database transaction as the record, then relayed to SQS. If a worker is down, no report is lost.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Idempotent exports</span><span class="hero-note">over</span><span class="over">Fire-and-forget</span></div><p>Payroll and ERP exports can be retried safely. A repeated export never creates a duplicate payroll line.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Hash-chained audit log</span><span class="hero-note">over</span><span class="over">A plain log table</span></div><p>Each entry includes the hash of the one before it, so any edit to history is detectable. Raw evidence sits in S3 under Object Lock.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Synthetic data and replay</span><span class="hero-note">over</span><span class="over">Waiting for live data</span></div><p>A generator seeded from public NCDOT bid tabs builds realistic projects. Six acceptance scenarios and a replay console prove the whole flow before a customer connects.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">Security and operations</p>
+      <h2 class="section-title">Built like <span class="grad">payroll software.</span></h2>
+      <ul class="ticks" style="margin-top:20px;"><li>Cognito sign-in with MFA, CloudFront and AWS WAF at the edge</li><li>Encryption keys in AWS KMS, credentials in Secrets Manager</li><li>CloudWatch, OpenTelemetry and Sentry for monitoring and tracing</li><li>Terraform for all infrastructure, GitHub Actions and Amazon ECR for CI/CD</li></ul>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">What's next</p>
+      <h2 class="section-title">From MVP <span class="grad">to the contractor's stack.</span></h2>
+      <p class="section-sub" style="font-size:16px;">The export adapters were built so new targets plug in without touching verification. Planned integrations: Procore, HCSS, Sage and Viewpoint, with Kafka (Amazon MSK) for higher event volume.</p>
+      <div class="cs-chips"><span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">Amazon Bedrock (Claude)</span><span class="chip">Deepgram</span><span class="chip">Amazon Polly</span><span class="chip">PostgreSQL 16</span><span class="chip">pgvector</span><span class="chip">SQS</span><span class="chip">SNS</span><span class="chip">S3 Object Lock</span><span class="chip">ECS Fargate</span><span class="chip">Terraform</span><span class="chip">React + TypeScript</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <h2>Need AI that finance can trust?<br><span class="grad">Let's talk.</span></h2>
+    <p class="lead">I design and build AI products where every decision can be explained, tested and audited.</p>
+    <div class="hero-ctas">
+      <a href="mailto:junaidiqbalshah011@gmail.com" class="btn btn-primary btn-lg">Email me <span aria-hidden="true">→</span></a>
+      <a href="index.html#work" class="btn btn-ghost btn-lg">See more work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Junaid Iqbal</span>
+    <span>Lahore, Pakistan · Remote · <a href="mailto:junaidiqbalshah011@gmail.com">junaidiqbalshah011@gmail.com</a></span>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Diagram"><button class="lightbox-close" aria-label="Close">×</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>
