@@ -42,8 +42,8 @@
   .skills p { margin: 2.5px 0; }
   .skills b { color: var(--navy); }
 
-  .proj { margin-top: 7px; break-inside: avoid; }
-  .proj-title { font-weight: bold; font-size: 10pt; color: var(--ink); }
+  .proj { margin-top: 7px; }
+  .proj-title { font-weight: bold; font-size: 10pt; color: var(--ink); break-after: avoid; }
   .proj-title span { font-weight: normal; color: var(--muted); }
   .stack { margin-top: 2px; padding-left: 16px; font-size: 8.9pt; color: var(--muted); }
   .stack b { font-weight: bold; color: var(--navy); }
@@ -59,7 +59,7 @@
 </header>
 
 <h2>Professional Summary</h2>
-<p>Full stack engineer with 5+ years shipping products with Python, JavaScript and Ruby on Rails. For the past 1.5 years, focused on AI and data systems: Model Context Protocol (MCP) servers, LLM tool-calling agents and RAG pipelines on Amazon Bedrock and the Claude API, real-time Kafka and Kinesis pipelines on AWS, and SWE-bench and CWE benchmark tasks for frontier-model training and evaluation. Built and ran the migration of 1M+ users after a publisher acquisition, and owns systems end to end, from schema and infrastructure to UI and production monitoring.</p>
+<p>Full stack engineer with 5+ years shipping products with Python, JavaScript and Ruby on Rails. For the past 1.5 years, focused on AI and data systems: Model Context Protocol (MCP) servers, LLM tool-calling agents and RAG pipelines on Amazon Bedrock and the Claude API, real-time Kafka and Kinesis pipelines on AWS, and 200+ benchmark tasks for frontier-model training and evaluation. Built and ran the migration of 1M+ users after a publisher acquisition, and owns systems end to end, from schema and infrastructure to UI and production monitoring.</p>
 
 <h2>Technical Skills</h2>
 <div class="skills">
@@ -67,7 +67,7 @@
   <p><b>Backend and APIs:</b> FastAPI, Django, Django REST Framework, Ruby on Rails, Node.js, REST APIs, GraphQL, Microservices, AsyncIO, Celery, Pydantic, Webhooks, Clean Architecture, Domain-Driven Design</p>
   <p><b>Frontend and Mobile:</b> React, React Native</p>
   <p><b>AI and Agents:</b> Model Context Protocol (MCP), LLM Tool-Calling Agents, RAG Pipelines, Anthropic Claude API, OpenAI API, Amazon Bedrock, Bedrock Guardrails, LangChain, Pinecone, pgvector, AWS Textract, Deepgram</p>
-  <p><b>LLM Benchmarks and Evaluation:</b> SWE-bench Style Tasks, CWE Security Tasks, OSV, GitHub Security Advisories, NVD, Dockerized Task Environments, pass@k Evaluation, Failure-Mode Analysis</p>
+  <p><b>LLM Benchmarks and Evaluation:</b> Secure-Coding Tasks, Terminal-Bench Style Tasks, MLS-Bench Style Tasks, OSV, GitHub Security Advisories, Harbor Task Format, Deterministic Graders, Pass-Rate Calibration, Reward-Hacking Audits, Contamination Checks, Failure-Mode Analysis</p>
   <p><b>Data Engineering:</b> Apache Kafka, Amazon Kinesis Data Streams, Kinesis Data Firehose, PySpark, Apache Airflow, ETL/ELT, Parquet, S3 Data Lakes, Schema Validation</p>
   <p><b>Databases and Caching:</b> PostgreSQL, MySQL, MongoDB, DynamoDB, Amazon RDS, Aurora PostgreSQL, Redis, Amazon ElastiCache, Amazon Athena, AWS Glue Data Catalog</p>
   <p><b>AWS:</b> ECS Fargate, ECR, Lambda, API Gateway, Application Load Balancer, SQS, SNS, EventBridge, Step Functions, AWS Batch, S3, S3 Object Lock, CloudFront</p>
@@ -125,30 +125,35 @@
 <h2>Selected Projects</h2>
 
 <div class="proj">
+  <p class="proj-title">Benchmarks and RL task pipelines <span>(several AI labs, confidential)</span></p>
+  <ul>
+    <li>Built pipelines that turn real vulnerabilities into graded secure-coding, C firmware and CWE repair tasks (modelled on SusVibes, A.S.E, CWE-bench, SEC-bench), plus Terminal-Bench and MLS-Bench style tasks.</li>
+    <li>Delivered 185 security tasks from 164 open-source repositories (at audit): the frontier model earned full credit in only 7% of attempts (53 of 740), and 79% of tasks had zero successes in four tries.</li>
+    <li>Exposed a consistent &ldquo;works but insecure&rdquo; blind spot: all 692 secure-coding and C attempts passed the functional tests, but only 44 (6%) passed every security check.</li>
+    <li>Passed an independent client audit (all 740 rewards and prompts matched); hardened graders against reward hacking with replayed tampering attacks and 740+ automated tests across 9 language runtimes.</li>
+    <li>Measured supply: ~5,300 vulnerabilities mined, ~27% accepted, ~$46 of model cost per delivered task.</li>
+    <li>Took a Terminal-Bench style pipeline from 0 of 43 tasks kept to a steady stream of medium-difficulty tasks; delivered 7 GPU-trained ML research tasks where the frontier model beats published baselines in only 1&ndash;4 of 8 attempts.</li>
+  </ul>
+  <p class="stack"><b>Stack:</b> Docker, Harbor, Claude Code authoring agents, OSV, GitHub advisories, NVD, PyTorch, Google Cloud GPUs (L4, H100); Python, JS/TS, Go, PHP, Ruby, Java, C#, Elixir, Rust, and C (Mbed TLS, FreeRTOS, Zephyr, OpenSSL, nginx)</p>
+</div>
+
+<div class="proj">
   <p class="proj-title">TrueHours: AI field-to-payroll verification <span>(product I designed and built)</span></p>
   <ul>
     <li>Checks every worker-day reported by heavy civil foremen against timecards and evidence before it reaches payroll. Design rule: AI proposes, rules decide, people approve.</li>
     <li>English or Spanish voice reports: Claude on Amazon Bedrock extracts facts and ranks ~500 cost codes with pgvector; Deepgram for speech-to-text.</li>
     <li>Cross-project worker-day checks, SMS clarifications, PM approval under a lock, idempotent payroll and ERP exports, hash-chained audit log and a 497-case acceptance suite.</li>
   </ul>
-  <p class="stack"><b>Stack:</b> Python, FastAPI, Amazon Bedrock (Claude), Deepgram, PostgreSQL, pgvector, SQS, ECS Fargate, Terraform, React, TypeScript</p>
+  <p class="stack"><b>Stack:</b> Python, FastAPI, Bedrock (Claude), Deepgram, PostgreSQL, pgvector, SQS, ECS Fargate, Terraform, React</p>
 </div>
 
 <div class="proj">
   <p class="proj-title">TravelAI: governed memory for AI travel agents <span>(AWS architecture and infrastructure)</span></p>
   <ul>
     <li>AWS platform where AI agents read a traveler's profile through MCP, every write passes a consent check, and every AI decision lands in a tamper-proof audit vault for GDPR and the EU AI Act.</li>
-    <li>Seven layers from edge to audit vault: fail-closed Kinesis backbone with 365-day retention, Verified Permissions (Cedar) for attribute-level access, sub-millisecond profile reads from Redis, and GDPR erasure through KMS crypto-shredding. Deploys as consumer cloud or inside an enterprise partner's own AWS account.</li>
+    <li>Seven layers: fail-closed Kinesis backbone with 365-day retention, Verified Permissions (Cedar) for attribute-level access, sub-millisecond Redis profile reads, and GDPR erasure through KMS crypto-shredding.</li>
   </ul>
   <p class="stack"><b>Stack:</b> ECS Fargate, Amazon Bedrock, Verified Permissions, Kinesis, Firehose, Aurora PostgreSQL, Redis, S3 Object Lock, KMS, Athena, Glue, Shield, WAF, Auth0</p>
-</div>
-
-<div class="proj">
-  <p class="proj-title">LLM benchmarks and training data <span>(several AI companies, confidential)</span></p>
-  <ul>
-    <li>Built SWE-bench style software tasks, CWE security tasks and model evaluation pipelines aimed at problems current frontier models cannot solve (target: pass@3 = 0), with grading that cannot be gamed.</li>
-    <li>CWE pipeline: sources real vulnerabilities from OSV, drafts the task from GHSA advisories with an LLM, verifies severity and OWASP category against NVD, builds Dockerized environments with PoC and variant exploits plus regression tests, and analyses every failed model trial.</li>
-  </ul>
 </div>
 
 <h2>Education</h2>
