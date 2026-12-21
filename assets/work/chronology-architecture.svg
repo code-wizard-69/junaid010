@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="950" viewBox="0 0 1880 950" role="img" aria-label="CaseHarbor medical chronology architecture"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D6246E"/></marker><style>.t{font:600 14px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#0B1020}.s{font:12.5px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#6B7286}.z{font:700 17px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#0B1020}.n{font:700 13px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#fff}.l{font:500 12.5px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#2B3244}.h{font:700 26px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#0B1020}.hs{font:15px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#6B7286}.b{font:13.5px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#3B4256}</style></defs><rect width="1880" height="950" fill="#fff"/>
+<text x="30" y="52" class="h" text-anchor="start">CaseHarbor medical chronology · Architecture</text>
+<text x="30" y="78" class="hs" text-anchor="start">Medical records on a legal case go in; a dated, page-referenced chronology comes back as a case document</text>
+<rect x="30" y="110" width="340" height="600" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<rect x="46" y="126" width="24" height="24" rx="4" fill="#1E2433"/>
+<text x="58" y="143" class="n" text-anchor="middle">1</text>
+<text x="82" y="144" class="z" text-anchor="start">Case platform</text>
+<rect x="60" y="180" width="56" height="56" rx="12" fill="#1E2433"/>
+<g transform="translate(60,180)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="21" r="7"/><path d="M15 44c0-8 6-12 13-12s13 4 13 12"/></g>
+<text x="130" y="204" class="t" text-anchor="start">Case team</text>
+<text x="130" y="222" class="s" text-anchor="start">picks a case or documents</text>
+<rect x="60" y="310" width="56" height="56" rx="12" fill="#8C4FFF"/>
+<g transform="translate(60,310)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 20l-7 8 7 8M35 20l7 8-7 8M31 16l-6 24"/></g>
+<text x="130" y="334" class="t" text-anchor="start">FastAPI service</text>
+<text x="130" y="352" class="s" text-anchor="start">starts a job, reports status</text>
+<path d="M88,238 L88,307" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="60" y="440" width="56" height="56" rx="12" fill="#3B48CC"/>
+<g transform="translate(60,440)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="28" cy="17" rx="11" ry="4"/><path d="M17 17v22c0 2.2 4.9 4 11 4s11-1.8 11-4V17"/><path d="M17 28c0 2.2 4.9 4 11 4s11-1.8 11-4"/></g>
+<text x="130" y="464" class="t" text-anchor="start">SQL Server</text>
+<text x="130" y="482" class="s" text-anchor="start">which records are on the case</text>
+<path d="M88,368 L88,437" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="60" y="570" width="56" height="56" rx="12" fill="#7AA116"/>
+<g transform="translate(60,570)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h12l4 5h16v18H12z"/></g>
+<text x="130" y="594" class="t" text-anchor="start">File share</text>
+<text x="130" y="612" class="s" text-anchor="start">PDF and Word records</text>
+<path d="M88,498 L88,567" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="400" y="110" width="340" height="600" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<rect x="416" y="126" width="24" height="24" rx="4" fill="#1E2433"/>
+<text x="428" y="143" class="n" text-anchor="middle">2</text>
+<text x="452" y="144" class="z" text-anchor="start">Read</text>
+<rect x="430" y="180" width="56" height="56" rx="12" fill="#DD344C"/>
+<g transform="translate(430,180)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 11l13 5v10c0 8-6 13-13 17-7-4-13-9-13-17V16z"/><path d="M22 28l4 4 8-8"/></g>
+<text x="500" y="204" class="t" text-anchor="start">Validate</text>
+<text x="500" y="222" class="s" text-anchor="start">file type, size, readable text</text>
+<rect x="430" y="310" width="56" height="56" rx="12" fill="#C7511F"/>
+<g transform="translate(430,310)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h16l7 7v27H17z"/><path d="M33 11v7h7"/><path d="M22 27h12M22 33h12M22 39h8"/></g>
+<text x="500" y="334" class="t" text-anchor="start">Text reader</text>
+<text x="500" y="352" class="s" text-anchor="start">PyMuPDF, page by page</text>
+<path d="M458,238 L458,307" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="430" y="440" width="56" height="56" rx="12" fill="#01A88D"/>
+<g transform="translate(430,440)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 28c4-7 10-11 17-11s13 4 17 11c-4 7-10 11-17 11s-13-4-17-11z"/><circle cx="28" cy="28" r="5"/></g>
+<text x="500" y="464" class="t" text-anchor="start">Vision OCR</text>
+<text x="500" y="482" class="s" text-anchor="start">scans and embedded images</text>
+<path d="M458,368 L458,437" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="430" y="570" width="56" height="56" rx="12" fill="#5B6478"/>
+<g transform="translate(430,570)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12l15 7-15 7-15-7z"/><path d="M13 27l15 7 15-7"/><path d="M13 35l15 7 15-7"/></g>
+<text x="500" y="594" class="t" text-anchor="start">Page text cache</text>
+<text x="500" y="612" class="s" text-anchor="start">no page is OCRed twice</text>
+<path d="M458,498 L458,567" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="770" y="110" width="340" height="600" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<rect x="786" y="126" width="24" height="24" rx="4" fill="#1E2433"/>
+<text x="798" y="143" class="n" text-anchor="middle">3</text>
+<text x="822" y="144" class="z" text-anchor="start">Split into encounters</text>
+<rect x="800" y="180" width="56" height="56" rx="12" fill="#01A88D"/>
+<g transform="translate(800,180)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="25" r="10"/><path d="M33 33l9 9"/></g>
+<text x="870" y="204" class="t" text-anchor="start">Boundary finder</text>
+<text x="870" y="222" class="s" text-anchor="start">swept from both ends at once</text>
+<rect x="800" y="310" width="56" height="56" rx="12" fill="#DD344C"/>
+<g transform="translate(800,310)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15h26M15 41h26M12 28h6M23 28h6M34 28h6"/></g>
+<text x="870" y="334" class="t" text-anchor="start">Admin filter</text>
+<text x="870" y="352" class="s" text-anchor="start">drops blanks and cover letters</text>
+<path d="M828,238 L828,307" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="800" y="440" width="56" height="56" rx="12" fill="#ED7100"/>
+<g transform="translate(800,440)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 11l15 8v17l-15 8-15-8V19z"/><path d="M13 19l15 8 15-8M28 27v17"/></g>
+<text x="870" y="464" class="t" text-anchor="start">Chunk packer</text>
+<text x="870" y="482" class="s" text-anchor="start">whole encounters, token-capped</text>
+<path d="M828,368 L828,437" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1140" y="110" width="340" height="600" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<rect x="1156" y="126" width="24" height="24" rx="4" fill="#1E2433"/>
+<text x="1168" y="143" class="n" text-anchor="middle">4</text>
+<text x="1192" y="144" class="z" text-anchor="start">Extract</text>
+<rect x="1170" y="180" width="56" height="56" rx="12" fill="#01A88D"/>
+<g transform="translate(1170,180)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
+<text x="1240" y="204" class="t" text-anchor="start">AI extractor</text>
+<text x="1240" y="222" class="s" text-anchor="start">one strict JSON schema</text>
+<rect x="1170" y="310" width="56" height="56" rx="12" fill="#8C4FFF"/>
+<g transform="translate(1170,310)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20h7l14 16h8M13 36h7l14-16h8"/><path d="M38 16l4 4-4 4M38 32l4 4-4 4"/></g>
+<text x="1240" y="334" class="t" text-anchor="start">Merge</text>
+<text x="1240" y="352" class="s" text-anchor="start">joins chunks, splits patients</text>
+<path d="M1198,238 L1198,307" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1170" y="440" width="56" height="56" rx="12" fill="#5B6478"/>
+<g transform="translate(1170,440)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h28M14 36h28"/><circle cx="23" cy="20" r="4" fill="#5B6478"/><circle cx="34" cy="36" r="4" fill="#5B6478"/></g>
+<text x="1240" y="464" class="t" text-anchor="start">Normalize</text>
+<text x="1240" y="482" class="s" text-anchor="start">dates and ages in code</text>
+<path d="M1198,368 L1198,437" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1170" y="570" width="56" height="56" rx="12" fill="#C7511F"/>
+<g transform="translate(1170,570)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="25" r="10"/><path d="M33 33l9 9"/></g>
+<text x="1240" y="594" class="t" text-anchor="start">ICD lookup</text>
+<text x="1240" y="612" class="s" text-anchor="start">official diagnosis wording</text>
+<path d="M1198,498 L1198,567" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1510" y="110" width="340" height="600" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<rect x="1526" y="126" width="24" height="24" rx="4" fill="#1E2433"/>
+<text x="1538" y="143" class="n" text-anchor="middle">5</text>
+<text x="1562" y="144" class="z" text-anchor="start">Write</text>
+<rect x="1540" y="180" width="56" height="56" rx="12" fill="#01A88D"/>
+<g transform="translate(1540,180)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
+<text x="1610" y="204" class="t" text-anchor="start">Summary builder</text>
+<text x="1610" y="222" class="s" text-anchor="start">patients, codes, billing</text>
+<rect x="1540" y="310" width="56" height="56" rx="12" fill="#3B48CC"/>
+<g transform="translate(1540,310)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h16l7 7v27H17z"/><path d="M33 11v7h7"/><path d="M22 27h12M22 33h12M22 39h8"/></g>
+<text x="1610" y="334" class="t" text-anchor="start">Document writer</text>
+<text x="1610" y="352" class="s" text-anchor="start">Word or PDF, with timeline</text>
+<path d="M1568,238 L1568,307" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1540" y="440" width="56" height="56" rx="12" fill="#7AA116"/>
+<g transform="translate(1540,440)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h12l4 5h16v18H12z"/></g>
+<text x="1610" y="464" class="t" text-anchor="start">Case document</text>
+<text x="1610" y="482" class="s" text-anchor="start">filed back on the case</text>
+<path d="M1568,368 L1568,437" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1540" y="570" width="56" height="56" rx="12" fill="#E7157B"/>
+<g transform="translate(1540,570)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 36V26c0-6 4-10 10-10s10 4 10 10v10l3 3H15z"/><path d="M25 43h6"/></g>
+<text x="1610" y="594" class="t" text-anchor="start">Notification</text>
+<text x="1610" y="612" class="s" text-anchor="start">tells the user it is ready</text>
+<path d="M1568,498 L1568,567" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M88,628 L88,680 L385,680 L385,208 L426,208" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M458,628 L458,680 L755,680 L755,208 L796,208" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M828,498 L828,680 L1125,680 L1125,208 L1166,208" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1198,628 L1198,680 L1495,680 L1495,208 L1536,208" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1568,628 L1568,745 L200,745 L200,714" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="712.7" y="735" width="342.59999999999997" height="20" rx="6" fill="#fff"/>
+<text x="884" y="749" class="l" text-anchor="middle">Finished chronology goes back to the case team</text>
+<rect x="30" y="780" width="1820" height="140" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<rect x="46" y="796" width="24" height="24" rx="4" fill="#1E2433"/>
+<text x="58" y="813" class="n" text-anchor="middle">6</text>
+<text x="82" y="814" class="z" text-anchor="start">Behind every step</text>
+<rect x="60" y="842" width="56" height="56" rx="12" fill="#01A88D"/>
+<g transform="translate(60,842)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g>
+<text x="130" y="866" class="t" text-anchor="start">OpenAI GPT-4o</text>
+<text x="130" y="884" class="s" text-anchor="start">OCR, splitting, extraction, summary</text>
+<rect x="416" y="842" width="56" height="56" rx="12" fill="#ED7100"/>
+<g transform="translate(416,842)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 28a12 12 0 1 1-4-9"/><path d="M37 12v8h-8"/></g>
+<text x="486" y="866" class="t" text-anchor="start">Retries</text>
+<text x="486" y="884" class="s" text-anchor="start">exponential backoff on failed calls</text>
+<rect x="772" y="842" width="56" height="56" rx="12" fill="#DD344C"/>
+<g transform="translate(772,842)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 11l13 5v10c0 8-6 13-13 17-7-4-13-9-13-17V16z"/><path d="M22 28l4 4 8-8"/></g>
+<text x="842" y="866" class="t" text-anchor="start">Failures stay per document</text>
+<text x="842" y="884" class="s" text-anchor="start">one bad PDF never stops the case</text>
+<rect x="1128" y="842" width="56" height="56" rx="12" fill="#5B6478"/>
+<g transform="translate(1128,842)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h28M14 36h28"/><circle cx="23" cy="20" r="4" fill="#5B6478"/><circle cx="34" cy="36" r="4" fill="#5B6478"/></g>
+<text x="1198" y="866" class="t" text-anchor="start">Settings per firm</text>
+<text x="1198" y="884" class="s" text-anchor="start">own API key, model and prompt</text>
+<rect x="1484" y="842" width="56" height="56" rx="12" fill="#E7157B"/>
+<g transform="translate(1484,842)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 41h27M15 41V14"/><path d="M22 35v-8M29 35v-15M36 35v-6"/></g>
+<text x="1554" y="866" class="t" text-anchor="start">Usage log</text>
+<text x="1554" y="884" class="s" text-anchor="start">tokens and latency per model call</text>
+</svg>

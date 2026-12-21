@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="720" viewBox="0 0 1720 720" role="img" aria-label="CaseHarbor medical chronology workflow, step by step"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6478"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D6246E"/></marker><style>.t{font:600 14px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#0B1020}.s{font:12.5px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#6B7286}.z{font:700 17px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#0B1020}.n{font:700 13px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#fff}.l{font:500 12.5px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#2B3244}.h{font:700 26px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#0B1020}.hs{font:15px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#6B7286}.b{font:13.5px Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;fill:#3B4256}</style></defs><rect width="1720" height="720" fill="#fff"/>
+<text x="30" y="52" class="h" text-anchor="start">From a stack of records to a chronology, step by step</text>
+<text x="30" y="78" class="hs" text-anchor="start">Find the encounters first, then extract facts from each one, and keep the page reference all the way through</text>
+<rect x="30" y="110" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="68" cy="158" r="16" fill="#1E2433"/>
+<text x="68" y="163" class="n" text-anchor="middle">1</text>
+<text x="96" y="164" class="z" text-anchor="start">Pick the case</text>
+<g transform="translate(339,130)"><rect width="56" height="56" rx="12" fill="#1E2433"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="21" r="7"/><path d="M15 44c0-8 6-12 13-12s13 4 13 12"/></g></g>
+<circle cx="58" cy="233" r="3" fill="#1E2433"/>
+<text x="72" y="238" class="b" text-anchor="start">A user picks a case or specific documents</text>
+<circle cx="58" cy="271" r="3" fill="#1E2433"/>
+<text x="72" y="276" class="b" text-anchor="start">The service replies at once with a job ID</text>
+<circle cx="58" cy="309" r="3" fill="#1E2433"/>
+<text x="72" y="314" class="b" text-anchor="start">The work runs in the background</text>
+<path d="M417,235 L452,235" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="455" y="110" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="493" cy="158" r="16" fill="#1E2433"/>
+<text x="493" y="163" class="n" text-anchor="middle">2</text>
+<text x="521" y="164" class="z" text-anchor="start">Check each file</text>
+<g transform="translate(764,130)"><rect width="56" height="56" rx="12" fill="#DD344C"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 11l13 5v10c0 8-6 13-13 17-7-4-13-9-13-17V16z"/><path d="M22 28l4 4 8-8"/></g></g>
+<circle cx="483" cy="233" r="3" fill="#DD344C"/>
+<text x="497" y="238" class="b" text-anchor="start">Is it a real PDF or Word file?</text>
+<circle cx="483" cy="271" r="3" fill="#DD344C"/>
+<text x="497" y="276" class="b" text-anchor="start">Does it contain readable text?</text>
+<circle cx="483" cy="309" r="3" fill="#DD344C"/>
+<text x="497" y="314" class="b" text-anchor="start">A bad file is recorded, the rest carry on</text>
+<path d="M842,235 L877,235" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="880" y="110" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="918" cy="158" r="16" fill="#1E2433"/>
+<text x="918" y="163" class="n" text-anchor="middle">3</text>
+<text x="946" y="164" class="z" text-anchor="start">Read every page</text>
+<g transform="translate(1189,130)"><rect width="56" height="56" rx="12" fill="#C7511F"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 28c4-7 10-11 17-11s13 4 17 11c-4 7-10 11-17 11s-13-4-17-11z"/><circle cx="28" cy="28" r="5"/></g></g>
+<circle cx="908" cy="233" r="3" fill="#C7511F"/>
+<text x="922" y="238" class="b" text-anchor="start">Text is read straight from the PDF</text>
+<circle cx="908" cy="271" r="3" fill="#C7511F"/>
+<text x="922" y="276" class="b" text-anchor="start">Scans and images go to a vision model</text>
+<circle cx="908" cy="309" r="3" fill="#C7511F"/>
+<text x="922" y="314" class="b" text-anchor="start">Page text is cached, so no repeat OCR</text>
+<path d="M1267,235 L1302,235" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1305" y="110" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="1343" cy="158" r="16" fill="#1E2433"/>
+<text x="1343" y="163" class="n" text-anchor="middle">4</text>
+<text x="1371" y="164" class="z" text-anchor="start">Split into encounters</text>
+<g transform="translate(1614,130)"><rect width="56" height="56" rx="12" fill="#ED7100"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15h26M15 41h26M12 28h6M23 28h6M34 28h6"/></g></g>
+<circle cx="1333" cy="233" r="3" fill="#ED7100"/>
+<text x="1347" y="238" class="b" text-anchor="start">Find where each visit, scan or bill starts</text>
+<circle cx="1333" cy="271" r="3" fill="#ED7100"/>
+<text x="1347" y="276" class="b" text-anchor="start">Skip blanks and cover letters</text>
+<circle cx="1333" cy="309" r="3" fill="#ED7100"/>
+<text x="1347" y="314" class="b" text-anchor="start">Never cut one report in half</text>
+<rect x="30" y="440" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="68" cy="488" r="16" fill="#1E2433"/>
+<text x="68" y="493" class="n" text-anchor="middle">5</text>
+<text x="96" y="494" class="z" text-anchor="start">Extract the facts</text>
+<g transform="translate(339,460)"><rect width="56" height="56" rx="12" fill="#01A88D"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></g></g>
+<circle cx="58" cy="563" r="3" fill="#01A88D"/>
+<text x="72" y="568" class="b" text-anchor="start">One event per date of service</text>
+<circle cx="58" cy="601" r="3" fill="#01A88D"/>
+<text x="72" y="606" class="b" text-anchor="start">Provider, findings, treatment, plan, codes</text>
+<circle cx="58" cy="639" r="3" fill="#01A88D"/>
+<text x="72" y="644" class="b" text-anchor="start">Each event keeps its file and page range</text>
+<path d="M417,565 L452,565" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="455" y="440" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="493" cy="488" r="16" fill="#1E2433"/>
+<text x="493" y="493" class="n" text-anchor="middle">6</text>
+<text x="521" y="494" class="z" text-anchor="start">Merge and clean</text>
+<g transform="translate(764,460)"><rect width="56" height="56" rx="12" fill="#8C4FFF"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20h7l14 16h8M13 36h7l14-16h8"/><path d="M38 16l4 4-4 4M38 32l4 4-4 4"/></g></g>
+<circle cx="483" cy="563" r="3" fill="#8C4FFF"/>
+<text x="497" y="568" class="b" text-anchor="start">Join the chunks, separate the patients</text>
+<circle cx="483" cy="601" r="3" fill="#8C4FFF"/>
+<text x="497" y="606" class="b" text-anchor="start">Fix dates and compute ages in code</text>
+<circle cx="483" cy="639" r="3" fill="#8C4FFF"/>
+<text x="497" y="644" class="b" text-anchor="start">Match ICD codes to official wording</text>
+<path d="M842,565 L877,565" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="880" y="440" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="918" cy="488" r="16" fill="#1E2433"/>
+<text x="918" y="493" class="n" text-anchor="middle">7</text>
+<text x="946" y="494" class="z" text-anchor="start">Summarize</text>
+<g transform="translate(1189,460)"><rect width="56" height="56" rx="12" fill="#3B48CC"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 12l15 7-15 7-15-7z"/><path d="M13 27l15 7 15-7"/><path d="M13 35l15 7 15-7"/></g></g>
+<circle cx="908" cy="563" r="3" fill="#3B48CC"/>
+<text x="922" y="568" class="b" text-anchor="start">Patients, providers and date range</text>
+<circle cx="908" cy="601" r="3" fill="#3B48CC"/>
+<text x="922" y="606" class="b" text-anchor="start">Diagnosis and procedure codes</text>
+<circle cx="908" cy="639" r="3" fill="#3B48CC"/>
+<text x="922" y="644" class="b" text-anchor="start">Billing table from each line item</text>
+<path d="M1267,565 L1302,565" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1305" y="440" width="385" height="250" rx="16" fill="#FAFBFE" stroke="#1E2433" stroke-width="1.6"/>
+<circle cx="1343" cy="488" r="16" fill="#1E2433"/>
+<text x="1343" y="493" class="n" text-anchor="middle">8</text>
+<text x="1371" y="494" class="z" text-anchor="start">Write and file</text>
+<g transform="translate(1614,460)"><rect width="56" height="56" rx="12" fill="#7AA116"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h16l7 7v27H17z"/><path d="M33 11v7h7"/><path d="M22 27h12M22 33h12M22 39h8"/></g></g>
+<circle cx="1333" cy="563" r="3" fill="#7AA116"/>
+<text x="1347" y="568" class="b" text-anchor="start">Word or PDF with contents and timeline</text>
+<circle cx="1333" cy="601" r="3" fill="#7AA116"/>
+<text x="1347" y="606" class="b" text-anchor="start">Saved back on the case</text>
+<circle cx="1333" cy="639" r="3" fill="#7AA116"/>
+<text x="1347" y="644" class="b" text-anchor="start">The user is notified</text>
+<path d="M1497,362 L1497,400 L222,400 L222,436" fill="none" stroke="#5B6478" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="837.8" y="390" width="44.4" height="20" rx="6" fill="#fff"/>
+<text x="860" y="404" class="l" text-anchor="middle">then</text>
+</svg>

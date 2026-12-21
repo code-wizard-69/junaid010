@@ -83,7 +83,7 @@
   <ul>
     <li>Built asynchronous microservices on AWS ECS Fargate and FastAPI, cutting API latency by 45% and handling a 500% traffic surge.</li>
     <li>Built custom MCP servers in Python (FastAPI) that let LLM agents query internal PostgreSQL databases and cloud storage, with Pydantic validation on every tool call, role-based execution guards, rate limiting and CloudWatch logging.</li>
-    <li>Built the AI document extraction and medical-chronology pipeline for a legal case management platform: AWS Textract OCR and LLM classification on Amazon Bedrock (Claude), with S3, SQS and Lambda workers, retries, schema-validated output and human review before saving.</li>
+    <li>Built an AI medical-chronology pipeline for a legal case management platform in two versions: serverless on AWS (Textract, Claude on Bedrock, S3, SQS, Lambda, human review before saving), and a FastAPI service with GPT-4o vision OCR and SQL Server that links every event to its source page.</li>
     <li>Built real-time streaming pipelines with Apache Kafka and Amazon Kinesis, and PySpark batch jobs over S3 data lakes.</li>
     <li>Automated CI/CD with Docker, Amazon ECR and GitHub Actions, cutting release effort by 80%.</li>
   </ul>

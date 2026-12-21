@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaseHarbor AI medical chronology case study · Junaid Iqbal</title>
+<meta name="description" content="How I built an AI pipeline that turns the medical records on a legal case into a dated, page-referenced medical chronology: vision OCR, encounter splitting, schema-guided LLM extraction, ICD matching and Word or PDF output.">
+<meta property="og:title" content="CaseHarbor AI medical chronology case study · Junaid Iqbal">
+<meta property="og:description" content="How I built an AI pipeline that turns the medical records on a legal case into a dated, page-referenced medical chronology: vision OCR, encounter splitting, schema-guided LLM extraction, ICD matching and Word or PDF output.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://junaidiqbalshah.netlify.app/caseharbor.html">
+<meta property="og:url" content="https://junaidiqbalshah.netlify.app/caseharbor.html">
+<meta property="og:site_name" content="Junaid Iqbal">
+<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-caseharbor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CaseHarbor case study: medical records into a dated, page-referenced chronology">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CaseHarbor AI medical chronology case study · Junaid Iqbal">
+<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-caseharbor.png">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a><header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Junaid Iqbal, home"><span class="wordmark">Junaid Iqbal<svg class="swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C52 12.5 122 10 198 1.5C124 6 58 7 3 2.6Z" fill="#2CC4B4"/></svg></span></a>
+    <nav class="nav-links" aria-label="Main"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a></nav>
+    <div class="nav-cta">
+      <a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+      <a href="index.html#contact" class="btn btn-primary">Let's talk <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a><a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a><a href="index.html#contact" class="btn btn-primary">Let's talk →</a></nav>
+</header>
+<main id="main">
+<section class="cs-hero">
+  <div class="container">
+    <a href="index.html#work" class="hero-note">← Back to portfolio</a>
+    <p class="eyebrow" style="margin-top:28px;">Case study · Legal AI</p>
+    <h1>A stack of medical records in, <span class="grad">a dated chronology out.</span></h1>
+    <p class="lead">Before a personal injury case can move, someone has to read every medical record and write down what happened, when, and where it says so. I built the AI pipeline behind CaseHarbor's medical chronologies: it reads the records already on a case, pulls out each visit, and writes a Word or PDF chronology with a page reference for every event. I built it in two versions: a service that runs beside the case platform, and a serverless pipeline on AWS.</p>
+    <div class="meta"><div><span>My role</span><p>Engineer: built the AI extraction and chronology pipeline</p></div><div><span>Used by</span><p>Legal case teams working on injury cases</p></div><div><span>Output</span><p>Word or PDF chronology, filed back on the case</p></div><div><span>Core stack</span><p>Python · FastAPI · GPT-4o · SQL Server, and AWS Textract · Bedrock (Claude) · Lambda</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px; padding-bottom:40px;">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">The problem</p><h2 class="section-title">The facts are in there. <span class="grad">Finding them is the job.</span></h2>
+    <p class="section-sub" style="max-width:820px;">A medical chronology is the backbone of an injury case: every visit, diagnosis, treatment and charge in date order. Writing one by hand means reading the whole record, page by page.</p></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Volume</span><h3>Many reports in one PDF</h3><p>A single file can hold an ER visit, then imaging, then therapy notes, then a bill, all stapled together with cover letters and blank pages.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Format</span><h3>Scans, not clean text</h3><p>Much of the record is scanned paper, so there is nothing to search until someone, or something, reads the page.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Trust</span><h3>Every fact needs a source</h3><p>A legal team can't use a summary it can't check. Each date, diagnosis and charge has to point back to the page it came from.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">My solution</p>
+      <h2 class="section-title">Find the visits first, <span class="grad">then the facts.</span></h2>
+      <p class="section-sub" style="font-size:16px;">Instead of asking a model to summarize a whole chart, the pipeline splits it into individual encounters and extracts each one against a fixed structure. One rule shaped the build:</p>
+      <p class="cs-rule">No fact without a page.</p>
+      <p class="section-sub" style="font-size:16px;">The chronology is a structured reading of the record, not a replacement for it. The case team can always check the source.</p>
+    </div>
+    <ol class="flow-list reveal">
+      <li><b>01</b><span><strong>Start the job.</strong> A user picks a case or specific documents. The service replies at once with a job ID and does the work in the background.</span></li>
+      <li><b>02</b><span><strong>Check each file.</strong> Every PDF or Word file is checked for a valid type and readable text before any model is called.</span></li>
+      <li><b>03</b><span><strong>Read every page.</strong> Text is extracted with PyMuPDF. Scanned pages and embedded images go to a vision model. Page text is cached, so no page is read twice.</span></li>
+      <li><b>04</b><span><strong>Find the encounters.</strong> The model marks where each visit, scan or bill starts and ends. Large files are swept from both ends at the same time, and blanks and cover letters are skipped.</span></li>
+      <li><b>05</b><span><strong>Extract the facts.</strong> Whole encounters are packed into token-sized chunks and turned into structured JSON: date, provider, findings, treatment, plan, codes and billing lines.</span></li>
+      <li><b>06</b><span><strong>Merge and clean.</strong> Chunks are joined and patients separated. Dates and ages are worked out in code, and ICD codes are matched to the firm's official wording.</span></li>
+      <li><b>07</b><span><strong>Write and file.</strong> The chronology is written as Word or PDF, saved back on the case, and the user is notified.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Benefits to the business</p><h2 class="section-title">What case teams <span class="grad">get from it.</span></h2></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Time</span><h3>A first draft, already in order</h3><p>The case team starts from a dated draft instead of a pile of PDFs.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Checking</span><h3>Every event points to its page</h3><p>Each event carries its source file and page range, so a reviewer can go straight to the record.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Billing</span><h3>Charges kept line by line</h3><p>Each billing line stays its own entry and feeds a billing table, instead of disappearing into a total.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Overview</span><h3>The case on one page</h3><p>Patients, providers, date range, diagnosis and procedure codes are summarized up front, with a color-coded monthly timeline.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Resilience</span><h3>One bad file doesn't stop a case</h3><p>A corrupt PDF is recorded as a warning, and the chronology is still built from the documents that worked.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Cost</span><h3>Work isn't paid for twice</h3><p>Documents that were already extracted are reused without calling the model again, and token use is logged for every job.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="mini-stats featured-stats reveal">
+      <div class="mini-stat"><b>4</b><span>model stages: OCR, splitting, extraction and summary</span></div>
+      <div class="mini-stat"><b>14</b><span>record categories, from imaging to ED discharge</span></div>
+      <div class="mini-stat"><b>20K</b><span>token cap on each window when splitting large files</span></div>
+      <div class="mini-stat"><b>2</b><span>output formats: Word and PDF</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:56px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">From records to chronology, <span class="grad">step by step.</span></h2>
+    <p class="section-sub">Eight steps, from picking the case to the finished document. The file and page range travel with every event.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/chronology-workflow.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full chronology workflow diagram"><img src="assets/work/chronology-workflow.svg" alt="Medical chronology workflow in eight steps: pick the case, check each file, read every page, split into encounters, extract the facts, merge and clean, summarize, write and file" width="1720" height="720" style="aspect-ratio:1720 / 720"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section section-tint" style="padding-bottom:56px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">Architecture · Beside the case platform</p>
+    <h2 class="section-title">How the pieces <span class="grad">fit together.</span></h2>
+    <p class="section-sub">A FastAPI service sits beside the firm's case platform. It looks up the records in SQL Server, reads the files from the case file share, runs them through the pipeline and files the finished chronology back on the case.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/chronology-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full chronology architecture diagram"><img src="assets/work/chronology-architecture.svg" alt="CaseHarbor architecture: case platform with FastAPI, SQL Server and file share; reading with validation, PyMuPDF and vision OCR; splitting into encounters; schema-guided extraction with merge, normalization and ICD lookup; writing a Word or PDF chronology back to the case; retries, per-firm settings and usage logging behind every step" width="1880" height="950" style="aspect-ratio:1880 / 950"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:56px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">Architecture · On AWS</p>
+    <h2 class="section-title">The same job, <span class="grad">built serverless.</span></h2>
+    <p class="section-sub">Case files are uploaded to S3 and queued in SQS. Lambda workers run AWS Textract for OCR and Claude on Amazon Bedrock for classification and extraction. Output that fails the schema check is retried, and a paralegal approves or edits the draft before anything is saved to PostgreSQL.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/caseharbor-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full AWS architecture diagram"><img src="assets/work/caseharbor-architecture.svg" alt="CaseHarbor on AWS: uploads to S3, SQS queue, Lambda workers, AWS Textract OCR, Claude on Amazon Bedrock, schema check, paralegal review, PostgreSQL and CloudWatch alerts" width="1700" height="790" style="aspect-ratio:1700 / 790"><span class="zoom-hint">View full size</span></a>
+  </div>
+  <div class="container"><div class="grid-2" style="margin-top:28px;">
+      <article class="mini-card reveal"><span class="mono-tag">Beside the platform</span><h3>Works where the records are</h3><p>FastAPI, GPT-4o and SQL Server. It reads the case file share directly, splits each record into encounters, and files the finished document back on the case.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">On AWS</span><h3>One queued job per document</h3><p>S3, SQS, Lambda, Textract and Claude on Bedrock. Failed jobs are retried, CloudWatch alerts the team, and a person approves the draft before it is saved.</p></article>
+  </div></div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Key decisions</p><h2 class="section-title">Trade-offs, <span class="grad">written down.</span></h2></div>
+    <div class="grid-2">
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Split before extracting</span><span class="hero-note">over</span><span class="over">Sending the whole chart at once</span></div><p>A full chart can exceed what a model can read in one call. Finding the encounters first means no progress note is cut in the middle.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Copy codes, then look them up</span><span class="hero-note">over</span><span class="over">Letting the model fill gaps</span></div><p>ICD codes are copied exactly as written, then matched to official descriptions. The model is told never to invent one the record doesn't contain.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">A strict JSON schema</span><span class="hero-note">over</span><span class="over">Free-text summaries</span></div><p>Structured events can be merged, sorted, totalled and checked in code. Prose can't.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Ages computed in code</span><span class="hero-note">over</span><span class="over">Ages written by the model</span></div><p>Dates and ages are simple arithmetic, so code does it. Any age the model writes is thrown away.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Match patients by date of birth</span><span class="hero-note">over</span><span class="over">Matching on names alone</span></div><p>Scanned names get misspelled. Similar names with the same date of birth are treated as one person, so a typo doesn't create a second patient.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Background jobs</span><span class="hero-note">over</span><span class="over">Making the user wait</span></div><p>Long records take time to process. The user gets a job ID right away and a notification when the document is ready.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">Reliability</p>
+      <h2 class="section-title">Built for records <span class="grad">that aren't tidy.</span></h2>
+      <ul class="ticks" style="margin-top:20px;"><li>Source file and page range recorded on every event</li><li>Several patients in one PDF are separated into their own sections</li><li>Failed model calls retried with exponential backoff</li><li>Each document succeeds or fails on its own, and the job reports warnings</li><li>Each firm signs in and uses its own API key, model and prompt settings</li><li>Patient names kept out of the generated file name</li></ul>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Stack</p>
+      <h2 class="section-title">Models where they help, <span class="grad">code where it counts.</span></h2>
+      <p class="section-sub" style="font-size:16px;">The model reads and structures the record. Dates, ages, merging, code lookups and the final document are handled in plain Python.</p>
+      <div class="cs-chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">OpenAI GPT-4o</span><span class="chip">Vision OCR</span><span class="chip">PyMuPDF</span><span class="chip">tiktoken</span><span class="chip">SQL Server</span><span class="chip">Structured JSON extraction</span><span class="chip">ICD-10 and CPT</span><span class="chip">Word and PDF generation</span><span class="chip">Background jobs</span><span class="chip">AWS Textract</span><span class="chip">Amazon Bedrock (Claude)</span><span class="chip">S3</span><span class="chip">SQS</span><span class="chip">Lambda</span><span class="chip">PostgreSQL</span><span class="chip">CloudWatch</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <h2>Have documents nobody has time to read?<br><span class="grad">Let's talk.</span></h2>
+    <p class="lead">I build AI pipelines that turn messy records into structured, checkable documents.</p>
+    <div class="hero-ctas">
+      <a href="mailto:junaidiqbalshah011@gmail.com" class="btn btn-primary btn-lg">Email me <span aria-hidden="true">→</span></a>
+      <a href="index.html#work" class="btn btn-ghost btn-lg">See more work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Junaid Iqbal</span>
+    <span>Lahore, Pakistan · Remote · <a href="mailto:junaidiqbalshah011@gmail.com">junaidiqbalshah011@gmail.com</a></span>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Diagram"><button class="lightbox-close" aria-label="Close">×</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>

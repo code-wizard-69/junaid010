@@ -295,12 +295,13 @@
         <p class="stack">Ruby on Rails · Python · REST APIs · Token auth and RBAC · Clean architecture · Domain-driven design</p>
       </article>
       <article class="work-card" data-cat="ai data" aria-roledescription="slide" aria-label="8 of 8">
-        <div class="vis-frame media-shot"><div class="shot-bar" aria-hidden="true"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="shot-url">caseharbor · medical chronology</span></div><img src="assets/work/caseharbor-review.svg" alt="CaseHarbor review screen with sample data: classified case records on the left, an AI-drafted treatment timeline on the right with approve and edit buttons" loading="lazy" width="1200" height="750"></div>
+        <a class="vis-frame media-zoom" href="assets/work/chronology-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/chronology-architecture.svg" alt="CaseHarbor architecture: records are read from the case platform, split into encounters, extracted into structured events and written back as a Word or PDF chronology" loading="lazy" width="1880" height="950" style="aspect-ratio:1880 / 950"><span class="zoom-hint">View full diagram</span></a>
         <span class="tag">8/8</span>
         <h3>CaseHarbor: AI medical chronologies for law firms</h3>
-        <p class="body">Paralegals at personal injury firms read hundreds of pages of medical records for every case to build a treatment timeline by hand. I built the AI pipeline that writes the first draft, so they review it instead of retyping it.</p>
-        <ul class="ticks"><li>Extraction: OCR plus LLM classification turns records and filings into structured case data</li><li>Chronology generator: a dated treatment timeline built from hundreds of pages</li><li>Pipeline: S3 uploads, SQS queues, Lambda workers, LLM calls with retries, CloudWatch alerts</li><li>Guardrails: schema-validated output and human review before anything is saved</li></ul>
-        <p class="stack">Python · FastAPI · AWS Textract · Amazon Bedrock (Claude) · SQS · Lambda · PostgreSQL · Client name withheld</p>
+        <p class="body">Injury cases depend on a dated timeline of every visit, diagnosis and charge, usually written by hand from stacks of medical records. I built the AI pipeline that writes the first draft, with a page reference for every event.</p>
+        <ul class="ticks"><li>Reads PDFs and Word files, with a vision model for scanned pages</li><li>Splits stapled records into individual visits, so no report is cut in half</li><li>Extracts structured events: provider, findings, treatment, ICD and CPT codes, billing lines</li><li>Writes a Word or PDF chronology with a code rollup, billing table and timeline, filed back on the case</li><li>Built in two versions: a service beside the case platform, and a serverless AWS pipeline with paralegal approval before saving</li></ul>
+        <p class="stack">Python · FastAPI · OpenAI GPT-4o · SQL Server · AWS Textract · Amazon Bedrock (Claude) · SQS · Lambda · PostgreSQL · Client name withheld</p>
+        <a href="caseharbor.html" class="work-link">Read the case study <span aria-hidden="true">→</span></a>
       </article>
   </div>
 </section>
