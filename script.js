@@ -83,74 +83,8 @@ const applyFilter = (filter) => {
     workSlider.scrollTo({ left: 0 });
     workSlider.dispatchEvent(new Event('scroll'));
   }
-  document.dispatchEvent(new CustomEvent('work:filtered'));
 };
 filterBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
-
-// Work cards: continuous auto-scroll. Copies of the shown cards are added at the end so the loop is seamless.
-// Pauses on hover, focus, touch, off screen or in a background tab; off for reduced motion.
-if (workSlider && !reduceMotion.matches) {
-  const SPEED = window.matchMedia('(max-width: 720px)').matches ? 28 : 38; // pixels per second
-  const pauseZone = [workSlider, ...document.querySelectorAll('#work [data-slide], #work .work-filters')];
-  let copies = [];
-  let loopWidth = 0;
-  let pos = 0;
-  let hovering = false;
-  let touchUntil = 0;
-  let visible = false;
-  let last = 0;
-  const shownCards = () => workCards.filter((card) => !card.hidden);
-  const buildCopies = () => {
-    copies.forEach((copy) => copy.remove());
-    const shown = shownCards();
-    copies = shown.length > 1 ? shown.map((card) => {
-      const copy = card.cloneNode(true);
-      copy.classList.add('work-copy');
-      copy.setAttribute('aria-hidden', 'true');
-      copy.removeAttribute('aria-label');
-      copy.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
-      copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
-      return copy;
-    }) : [];
-    copies.forEach((copy) => workSlider.appendChild(copy));
-    measure();
-    pos = 0;
-  };
-  const measure = () => {
-    const first = shownCards()[0];
-    loopWidth = copies.length && first ? copies[0].offsetLeft - first.offsetLeft : 0;
-  };
-  const paused = () => hovering || Date.now() < touchUntil || workSlider.contains(document.activeElement) || !visible || document.hidden;
-  pauseZone.forEach((el) => {
-    el.addEventListener('mouseenter', () => { hovering = true; });
-    el.addEventListener('mouseleave', () => { hovering = false; });
-  });
-  workSlider.addEventListener('touchstart', () => { touchUntil = Infinity; }, { passive: true });
-  workSlider.addEventListener('touchend', () => { touchUntil = Date.now() + 4000; }, { passive: true });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.25 }).observe(workSlider);
-  } else {
-    visible = true;
-  }
-  document.addEventListener('work:filtered', buildCopies);
-  window.addEventListener('resize', measure);
-  const tick = (now) => {
-    const dt = last ? Math.min(now - last, 100) / 1000 : 0;
-    last = now;
-    if (paused() || loopWidth <= 0) {
-      pos = workSlider.scrollLeft; // pick up wherever the visitor left it
-    } else {
-      if (Math.abs(workSlider.scrollLeft - pos) > 2) pos = workSlider.scrollLeft;
-      pos += SPEED * dt;
-      if (pos >= loopWidth) pos -= loopWidth;
-      workSlider.scrollLeft = pos;
-    }
-    requestAnimationFrame(tick);
-  };
-  workSlider.classList.add('is-auto');
-  buildCopies();
-  requestAnimationFrame(tick);
-}
 
 // Sliders (work, recommendations): each section's arrows drive its own slider
 document.querySelectorAll('[data-slider]').forEach((slider) => {
