@@ -182,6 +182,7 @@ img { max-width: 100%; display: block; }
 .round-btn.primary { background: var(--accent); border-color: var(--accent); }
 .round-btn:disabled { opacity: .35; cursor: default; }
 .slider { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(32px, calc((100% - 1056px) / 2)); padding: 40px max(32px, calc((100% - 1056px) / 2)) 28px; scrollbar-width: thin; }
+.slider.is-auto { scroll-snap-type: none; }
 .work-card { flex: 0 0 min(520px, 86%); scroll-snap-align: start; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; }
 .vis-frame { background: #F5F7FD; border-radius: 16px; padding: 18px; border: 1px dashed #CBD3E6; }
 .vis { background: #fff; border: 1px solid #E3E7F0; border-radius: 12px; padding: 16px; }
