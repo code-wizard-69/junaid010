@@ -112,16 +112,16 @@
         <div class="panel" id="panel-migration" role="tabpanel" aria-labelledby="tab-migration">
           <div class="panel-grid">
             <div class="chat">
-              <div class="msg user">Merge the acquired platform's users into our main database, with no downtime</div>
-              <div class="msg tool"><b>sync</b> sqs.events · keep both apps in sync during the move</div>
-              <div class="msg tool"><b>move</b> python.migrate · users, subscriptions, payments → RDS</div>
-              <div class="msg tool"><b>check</b> python.validate · row counts and checksums per batch</div>
-              <div class="msg bot">1M+ records moved. Every subscription and payment matched on both sides, and neither app went offline.</div>
-              <p class="run-status"><span class="ok-dot" aria-hidden="true"></span>0 mismatches · every batch verified before cutover</p>
+              <div class="msg user">Move the acquired app's 1M+ readers onto our platform, with their pins, subscriptions and payments</div>
+              <div class="msg tool"><b>read</b> rake migrate:users · 10,000 records per batch</div>
+              <div class="msg tool"><b>import</b> sidekiq · each record through the platform's own APIs</div>
+              <div class="msg tool"><b>retry</b> 3 attempts · then a Slack alert for a manual fix</div>
+              <div class="msg bot">1M+ users moved with their publications, pins, subscriptions and payments. Every record was logged, and nothing failed silently.</div>
+              <p class="run-status"><span class="ok-dot" aria-hidden="true"></span>5 scripts in order · users → publications → pins → subscriptions → payments</p>
             </div>
             <div class="side">
-              <div class="side-card"><p class="side-label">Migration</p><ul><li>✓ Amazon RDS (PostgreSQL)</li><li>✓ Custom Python validation</li><li>✓ SQS + SNS event sync</li><li>✓ Single sign-on for both apps</li></ul></div>
-              <div class="side-card tint"><p class="side-label">Downtime</p><p class="big">0 min</p><p class="hero-note">1M+ records, every one matched</p></div>
+              <div class="side-card"><p class="side-label">Migration</p><ul><li>✓ Rails rake tasks</li><li>✓ Sidekiq batches of 10K</li><li>✓ Import APIs with app validation</li><li>✓ Slack alert after 3 retries</li></ul></div>
+              <div class="side-card tint"><p class="side-label">Users moved</p><p class="big">1M+</p><p class="hero-note">with their full history</p></div>
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@
       <li class="reveal">
         <div class="tl-head"><h3>Senior Software Engineer</h3><span class="tl-date">Mar 2024 – Mar 2025</span></div>
         <p class="tl-co">Devsinc · Lahore</p>
-        <ul><li>Led a zero-downtime migration of 1M+ records, merging an acquired article platform’s users, subscriptions and payments into one Amazon RDS database.</li><li>Custom transformation and validation pipelines kept every record accurate through the move.</li><li>Integrated third-party billing and identity providers: event-driven sync over SQS and SNS, plus single sign-on.</li><li>p95 queries from 450ms to 65ms with better indexing; database reads down 60% with Redis.</li></ul>
+        <ul><li>Built and ran the migration scripts that moved 1M+ users from an acquired article platform into the parent company’s system, with their publications, pins, subscriptions and payments. <a href="publisher-migration.html">Case study →</a></li><li>Mapped the PostgreSQL and MySQL schemas field by field, agreeing the rules for mismatched fields with stakeholders.</li><li>Built import APIs on the parent platform and ran one script per data type, in order, in Sidekiq batches of 10K.</li><li>Logged every record, retried failures 3 times, then raised a Slack alert so nothing failed silently.</li></ul>
       </li>
       <li class="reveal">
         <div class="tl-head"><h3>Software Engineer</h3><span class="tl-date">Jul 2022 – Mar 2024</span></div>

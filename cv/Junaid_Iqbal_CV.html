@@ -59,7 +59,7 @@
 </header>
 
 <h2>Professional Summary</h2>
-<p>Full stack engineer with 5+ years shipping products with Python, JavaScript and Ruby on Rails. For the past 1.5 years, focused on AI and data systems: Model Context Protocol (MCP) servers, LLM tool-calling agents and RAG pipelines on Amazon Bedrock and the Claude API, real-time Kafka and Kinesis pipelines on AWS, and SWE-bench and CWE benchmark tasks for frontier-model training and evaluation. Led a zero-downtime migration of 1M+ records, cut p95 query time from 450ms to 65ms, and owns systems end to end, from schema and infrastructure to UI and production monitoring.</p>
+<p>Full stack engineer with 5+ years shipping products with Python, JavaScript and Ruby on Rails. For the past 1.5 years, focused on AI and data systems: Model Context Protocol (MCP) servers, LLM tool-calling agents and RAG pipelines on Amazon Bedrock and the Claude API, real-time Kafka and Kinesis pipelines on AWS, and SWE-bench and CWE benchmark tasks for frontier-model training and evaluation. Built and ran the migration of 1M+ users after a publisher acquisition, and owns systems end to end, from schema and infrastructure to UI and production monitoring.</p>
 
 <h2>Technical Skills</h2>
 <div class="skills">
@@ -93,11 +93,10 @@
   <div class="role-head"><span>Senior Software Engineer, Devsinc</span><span class="date">Mar 2024 – Mar 2025</span></div>
   <p class="role-sub">Lahore, Pakistan</p>
   <ul>
-    <li>Led a zero-downtime migration of 1M+ records after a digital publisher acquired another article platform, merging both apps' users, active subscriptions and payment history into one Amazon RDS (PostgreSQL) schema.</li>
-    <li>Built custom Python transformation and validation pipelines with checks at every stage, so every record matched after the move.</li>
-    <li>Integrated third-party billing and identity providers with event-driven sync over Amazon SQS and SNS, plus single sign-on (SSO).</li>
-    <li>Used query-plan analysis, new indexes and Redis (ElastiCache) caching to cut p95 query time from 450ms to 65ms and database reads by 60%.</li>
-    <li>Reached 90%+ Pytest coverage on financial workflows (Python, Django, FastAPI).</li>
+    <li>Built and ran the migration scripts that moved 1M+ users from an acquired article platform into the parent company's system, with their publications, pinned articles, subscriptions and payment records.</li>
+    <li>Mapped PostgreSQL and MySQL schemas field by field, agreeing the rules for mismatched fields with stakeholders.</li>
+    <li>Built import APIs on the parent platform (Ruby on Rails) and ran one script per data type, in order, as rake tasks with Sidekiq batches of 10,000 records.</li>
+    <li>Logged every record, retried failures 3 times, then raised Slack alerts for manual fixes, so nothing failed silently.</li>
   </ul>
 </div>
 
