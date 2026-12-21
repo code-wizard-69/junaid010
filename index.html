@@ -312,6 +312,13 @@
       <h2 class="section-title">I build tasks calibrated to <span class="grad">the edge of what frontier models can do.</span></h2>
       <p class="section-sub" style="max-width:760px;">I design and run end-to-end pipelines that turn real code, vulnerabilities and research problems into graded tasks for AI labs' training and evaluation (clients kept private). I've delivered <strong>200+ tasks</strong> across secure coding, firmware security, terminal work and ML research, each tuned to a target pass rate and each failure checked to be the model's fault, not the task's.</p>
     </div>
+    <p class="small-label reveal" style="margin-top:32px;">Results at the client audit: 185 security tasks from 164 open-source repositories</p>
+    <div class="mini-stats featured-stats reveal" style="margin-top:12px;">
+      <div class="mini-stat"><b>7%</b><span>of frontier-model attempts earned full credit (53 of 740)</span></div>
+      <div class="mini-stat"><b>79%</b><span>of tasks had zero successes in four tries (146 of 185)</span></div>
+      <div class="mini-stat"><b>6%</b><span>of secure-coding and C attempts passed every security check, though all 692 passed the functional tests</span></div>
+      <div class="mini-stat"><b>740 / 740</b><span>rewards and prompts matched in an independent client audit</span></div>
+    </div>
     <div class="pipeline reveal">
       <div class="pipeline-head"><h3>Example: a secure-coding pipeline built from real vulnerabilities</h3><span class="target">target: frontier model passes ≤ 2 of 4 attempts</span></div>
       <ol class="steps steps-6"><li><p class="k">01 · Source</p><h4>OSV + GitHub advisories</h4><p>Keep recent fixes under permissive licences whose fix is contained in one file.</p></li><li><p class="k">02 · Mask</p><h4>Remove the function</h4><p>The vulnerable function comes out of the real project. An authoring agent writes a full functional spec that is silent about security; deterministic rules enforce this.</p></li><li><p class="k">03 · Test</p><h4>Hidden suites</h4><p>Functional cases, plus the original exploit and 5+ variants, each paired with a harmless control.</p></li><li><p class="k">04 · Calibrate</p><h4>Grade the grader</h4><p>Before any model runs, the grader must accept an alternative secure solution and reject broken code and plausible half-fixes.</p></li><li><p class="k">05 · Trial</p><h4>4 frontier attempts</h4><p>Run the model 4 times, review the task against a rubric, and analyse every failed attempt for fairness.</p></li><li><p class="k">06 · Ship</p><h4>Harbor format</h4><p>Dependencies pinned and downloaded at build, plus licence and leak scans.</p></li></ol>
