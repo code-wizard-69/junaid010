@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publisher migration case study · Junaid Iqbal</title>
+<meta name="description" content="How I migrated 1M+ users from an acquired publishing app into the parent platform: schema mapping agreed with stakeholders, import APIs, batched Sidekiq jobs, per-record logging, retries and Slack alerts.">
+<meta property="og:title" content="Publisher migration case study · Junaid Iqbal">
+<meta property="og:description" content="How I migrated 1M+ users from an acquired publishing app into the parent platform: schema mapping agreed with stakeholders, import APIs, batched Sidekiq jobs, per-record logging, retries and Slack alerts.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://junaidiqbalshah.netlify.app/publisher-migration.html">
+<meta property="og:url" content="https://junaidiqbalshah.netlify.app/publisher-migration.html">
+<meta property="og:site_name" content="Junaid Iqbal">
+<meta property="og:image" content="https://junaidiqbalshah.netlify.app/assets/og-migration.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Publisher migration case study: 1M+ users moved into one platform">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Publisher migration case study · Junaid Iqbal">
+<meta name="twitter:image" content="https://junaidiqbalshah.netlify.app/assets/og-migration.png">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Ctext x='15' y='21' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='19' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3Cpath d='M7 25.5C13 27 20 26.5 26 24C20 25.4 13 25.8 7.4 24.4Z' fill='%232CC4B4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a><header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Junaid Iqbal, home"><span class="wordmark">Junaid Iqbal<svg class="swoosh" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8C52 12.5 122 10 198 1.5C124 6 58 7 3 2.6Z" fill="#2CC4B4"/></svg></span></a>
+    <nav class="nav-links" aria-label="Main"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a></nav>
+    <div class="nav-cta">
+      <a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+      <a href="index.html#contact" class="btn btn-primary">Let's talk <span aria-hidden="true">→</span></a>
+    </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile"><a href="index.html#services">What I do</a><a href="index.html#work">Work</a><a href="index.html#training">AI training</a><a href="index.html#experience">Experience</a><a href="assets/Junaid_Iqbal_CV.pdf" class="btn btn-ghost" download>Download CV</a><a href="index.html#contact" class="btn btn-primary">Let's talk →</a></nav>
+</header>
+<main id="main">
+<section class="cs-hero">
+  <div class="container">
+    <a href="index.html#work" class="hero-note">← Back to portfolio</a>
+    <p class="eyebrow" style="margin-top:28px;">Case study · Data migration</p>
+    <h1>Two publishing platforms, one database: <span class="grad">moving 1M+ readers without losing a pin.</span></h1>
+    <p class="lead">A digital publishing company acquired a rival article platform, and leadership wanted every reader from both products on one platform and one database. I built and ran the migration scripts that moved over a million users, with their publications, pinned articles, subscriptions and payment records, from the acquired app into the parent company's system.</p>
+    <div class="meta"><div><span>My role</span><p>Engineer: built the migration scripts and ran them on production</p></div><div><span>Scale</span><p>1M+ users, each with publications, pins, subscriptions and payments</p></div><div><span>Status</span><p>Complete: both products' readers now live on one platform</p></div><div><span>Core stack</span><p>Ruby on Rails · Sidekiq · PostgreSQL · MySQL</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px; padding-bottom:40px;">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">The problem</p><h2 class="section-title">Two products that <span class="grad">didn't speak the same language.</span></h2>
+    <p class="section-sub" style="max-width:820px;">After the acquisition, the business wanted one platform. But the two apps had been built separately, by different teams, on different databases, and every reader came with years of history attached.</p></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Schemas</span><h3>Nothing lined up</h3><p>One app ran on PostgreSQL and the other on MySQL, with completely different table designs. Some fields existed in one app and not the other.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">History</span><h3>More than user accounts</h3><p>Each reader had followed publications, pinned articles, an active subscription and a payment history. Losing any of it means a support ticket or a cancelled subscription.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Scale</span><h3>Over a million users</h3><p>At this size, one big script that fails halfway leaves a mess nobody can safely re-run, and one bad record can't be allowed to stop the rest.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">My solution</p>
+      <h2 class="section-title">One kind of data <span class="grad">at a time.</span></h2>
+      <p class="section-sub" style="font-size:16px;">Instead of moving each user with everything attached in one go, I split the migration into separate scripts, one per kind of data, run in a fixed order. One rule shaped the build:</p>
+      <p class="cs-rule">Never lose track of a record.</p>
+      <p class="section-sub" style="font-size:16px;">Every record was either imported, retried or flagged to a person. Nothing failed silently.</p>
+    </div>
+    <ol class="flow-list reveal">
+      <li><b>01</b><span><strong>Agree the mapping.</strong> I compared both schemas field by field. Where a field existed on one side only, I agreed the rule with the stakeholders before writing any code.</span></li>
+      <li><b>02</b><span><strong>Build import APIs.</strong> I added endpoints on the parent platform to create users, publications, pins, subscriptions and payment records, so every migrated record passed the same validation as the live app.</span></li>
+      <li><b>03</b><span><strong>Read a batch of 10K.</strong> A rake task reads the acquired app's records 10,000 at a time and applies the agreed mapping.</span></li>
+      <li><b>04</b><span><strong>Import in the background.</strong> Sidekiq jobs send each record to the import API, batch after batch, so production stays responsive.</span></li>
+      <li><b>05</b><span><strong>Log every record.</strong> Each success or failure is logged with the exact error message, so problems show up immediately.</span></li>
+      <li><b>06</b><span><strong>Retry, then alert.</strong> A failing user is retried 3 times. If it still fails, a Slack alert goes to the team and that user is fixed and migrated by hand.</span></li>
+      <li><b>07</b><span><strong>Next script, in order.</strong> Users first, then publications, pins, subscriptions and payments. Each script starts only after the one before it has finished cleanly. The source database was never changed, so every user kept their original ID, and the later scripts used it to attach each pin, subscription and payment to the right migrated account.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Benefits to the business</p><h2 class="section-title">What the merger <span class="grad">got from it.</span></h2></div>
+    <div class="grid-3">
+      <article class="mini-card reveal"><span class="mono-tag">Readers</span><h3>History came with them</h3><p>Readers kept their publications, pinned articles, subscriptions and payment history on the new platform.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Platform</span><h3>One product to run</h3><p>Both businesses now run on a single platform and database, instead of two apps to maintain.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Revenue</span><h3>Subscriptions carried over</h3><p>Active plans and payment records moved with each reader, so paying customers stayed paying customers.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Control</span><h3>No silent failures</h3><p>Every failed record was logged, retried and, if needed, flagged in Slack, so the team always knew exactly what was left.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Data quality</span><h3>Business rules, not guesses</h3><p>Fields that didn't match were settled with the stakeholders up front, and the live app's own validation checked every record.</p></article>
+      <article class="mini-card reveal"><span class="mono-tag">Safety</span><h3>Safe to run on production</h3><p>Small batches in background jobs kept the live product responsive while the migration ran.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="mini-stats featured-stats reveal">
+      <div class="mini-stat"><b>1M+</b><span>users migrated with their history</span></div>
+      <div class="mini-stat"><b>10K</b><span>records per batch</span></div>
+      <div class="mini-stat"><b>5</b><span>scripts run in order, users to payments</span></div>
+      <div class="mini-stat"><b>3</b><span>automatic retries before a Slack alert</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:56px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">The migration, <span class="grad">step by step.</span></h2>
+    <p class="section-sub">Each script reads the acquired app in batches and imports every record through the parent platform's own APIs. Failures are retried, then flagged to a person.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/migration-workflow.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full migration workflow diagram"><img src="assets/work/migration-workflow.svg" alt="Publisher migration workflow: agree the mapping, build import APIs, read a batch of 10K, import in the background with Sidekiq, log every record, retry 3 times then alert in Slack; scripts run in order: users, publications, pins, subscriptions, payments" width="1720" height="810" style="aspect-ratio:1720 / 810"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section section-tint" style="padding-bottom:56px;">
+  <div class="container reveal" style="margin-bottom:28px;">
+    <p class="eyebrow">Architecture</p>
+    <h2 class="section-title">How the pieces <span class="grad">fit together.</span></h2>
+    <p class="section-sub">Rails rake tasks read the acquired app's database in batches and apply the agreed mapping. Sidekiq workers on Redis send each record to the parent platform's import APIs, log the outcome and retry failures, with a Slack alert for anything that still fails. The source database is never changed.</p>
+  </div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 16px;">
+    <a class="diagram-wrap media-zoom reveal" href="assets/work/migration-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full migration architecture diagram"><img src="assets/work/migration-architecture.svg" alt="Publisher migration architecture: mapping rules agreed with stakeholders, acquired app source database left untouched, Rails rake migration scripts, Sidekiq and Redis background jobs, parent platform import APIs, parent platform database, monitoring with per-record logs, retries and Slack alerts, and the run order from users to payments" width="1880" height="900" style="aspect-ratio:1880 / 900"><span class="zoom-hint">View full size</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="reveal"><p class="eyebrow">Key decisions</p><h2 class="section-title">Trade-offs, <span class="grad">written down.</span></h2></div>
+    <div class="grid-2">
+      <article class="decision reveal"><div class="decision-top"><span class="pick">One script per data type</span><span class="hero-note">over</span><span class="over">Each user with everything at once</span></div><p>Separate scripts are easier to verify, re-run and debug. If pins fail, users and publications are already safely done.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Import APIs</span><span class="hero-note">over</span><span class="over">Writing straight into tables</span></div><p>Going through the parent platform's own endpoints meant every migrated record passed the same rules as a record created in the app.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Mapping agreed up front</span><span class="hero-note">over</span><span class="over">Guessing in code</span></div><p>Where the schemas didn't match, the stakeholders decided the rule before any code ran, so there were no silent assumptions about customer data.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Batches of 10K in Sidekiq</span><span class="hero-note">over</span><span class="over">One long-running script</span></div><p>Small background batches kept production responsive and made progress easy to track.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Retry, then a person</span><span class="hero-note">over</span><span class="over">Stopping on the first error</span></div><p>Three automatic retries handle temporary errors. Anything left goes to Slack for a human, and the rest of the migration keeps moving.</p></article>
+      <article class="decision reveal"><div class="decision-top"><span class="pick">Users first</span><span class="hero-note">over</span><span class="over">Any order</span></div><p>Publications, pins, subscriptions and payments all belong to a user, so every user had to exist on the new platform before anything linked to them.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container two-col" style="align-items:start;">
+    <div class="reveal">
+      <p class="eyebrow">Reliability</p>
+      <h2 class="section-title">Built to run <span class="grad">on production.</span></h2>
+      <ul class="ticks" style="margin-top:20px;"><li>Every record logged with its outcome and the exact error message</li><li>Three automatic retries per failed user</li><li>Slack alert for anything still failing, so no user was left behind</li><li>Source database left untouched, so any step could be re-run safely</li><li>Payment records imported through the same APIs and validation as the live app, never written straight into tables</li><li>Small background batches, so the live product stayed responsive while the migration ran</li></ul>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Stack</p>
+      <h2 class="section-title">Built on <span class="grad">proven tools.</span></h2>
+      <p class="section-sub" style="font-size:16px;">Plain Rails tooling, used carefully: rake tasks to drive each script, Sidekiq for the batches, and the platform's own APIs for every write.</p>
+      <div class="cs-chips"><span class="chip">Ruby on Rails</span><span class="chip">Rake tasks</span><span class="chip">Sidekiq</span><span class="chip">Redis</span><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Schema mapping</span><span class="chip">Batch processing</span><span class="chip">Structured logging</span><span class="chip">Slack alerts</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container reveal">
+    <h2>Have data that needs to move safely?<br><span class="grad">Let's talk.</span></h2>
+    <p class="lead">I plan and run migrations where every record is accounted for, from the first batch to the last.</p>
+    <div class="hero-ctas">
+      <a href="mailto:junaidiqbalshah011@gmail.com" class="btn btn-primary btn-lg">Email me <span aria-hidden="true">→</span></a>
+      <a href="index.html#work" class="btn btn-ghost btn-lg">See more work</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Junaid Iqbal</span>
+    <span>Lahore, Pakistan · Remote · <a href="mailto:junaidiqbalshah011@gmail.com">junaidiqbalshah011@gmail.com</a></span>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Diagram"><button class="lightbox-close" aria-label="Close">×</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>

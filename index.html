@@ -278,15 +278,13 @@
         <p class="stack">Python · FastAPI · MCP · PostgreSQL · AWS ECS</p>
       </article>
       <article class="work-card" data-cat="data" aria-roledescription="slide" aria-label="6 of 8">
-        <div class="vis-frame" aria-hidden="true"><div class="vis"><p class="vis-label">migration · app A + app B → one database</p><pre>App A users      ██████████  migrated   ✓
-App B users      ██████████  migrated   ✓
-Subscriptions    ██████████  validated  ✓
-Payment history  ██████████  validated  ✓</pre><p class="vis-ok">● 1M+ records · 0 minutes of downtime</p></div></div>
+        <a class="vis-frame media-zoom" href="assets/work/migration-architecture.svg" target="_blank" rel="noopener" data-lightbox aria-label="Open the full architecture diagram"><img src="assets/work/migration-architecture.svg" alt="Publisher migration architecture: source database left untouched, Rails rake migration scripts, Sidekiq and Redis jobs, parent platform import APIs, per-record logs, retries and Slack alerts" loading="lazy" width="1880" height="900" style="aspect-ratio:1880 / 900"><span class="zoom-hint"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View full diagram</span></a>
         <span class="tag">6/8</span>
         <h3>Merging two publishers into one database</h3>
-        <p class="body">A digital publishing company acquired another article platform and wanted both businesses to run on a single database. I led the migration: users, active subscriptions and payment history from both apps moved into one Amazon RDS (PostgreSQL) schema, with zero downtime for either product.</p>
-        <ul class="ticks"><li>Mapping: brought both apps’ users, subscriptions and payment records onto one shared schema</li><li>Validation pipelines: custom Python transforms with checks at every stage, so every record matched after the move</li><li>Billing and sign-in: third-party billing and identity providers integrated, with event-driven sync over SQS and SNS and secure single sign-on</li><li>Speed: query-plan analysis, new indexes and Redis caching took p95 queries from 450ms to 65ms and cut database reads by 60%</li><li>Safety net: 90%+ Pytest coverage on the financial workflows</li></ul>
-        <p class="stack">Python · Django · FastAPI · Amazon RDS (PostgreSQL) · Redis / ElastiCache · SQS · SNS · Pytest</p>
+        <p class="body">A digital publishing company acquired a rival article platform and wanted every reader on one platform. I built and ran the migration scripts that moved 1M+ users, with their publications, pinned articles, subscriptions and payment records, from the acquired app into the parent company's system.</p>
+        <ul class="ticks"><li>Field-by-field mapping between PostgreSQL and MySQL schemas, agreed with stakeholders</li><li>Import APIs on the parent platform, so every record passed the live app's validation</li><li>One script per data type, run in order: users, publications, pins, subscriptions, payments</li><li>Batches of 10K in Sidekiq, every record logged, 3 retries, then a Slack alert</li></ul>
+        <p class="stack">Ruby on Rails · Rake tasks · Sidekiq · Redis · PostgreSQL · MySQL · REST APIs · Slack alerts</p>
+        <a href="publisher-migration.html" class="work-link">Read the case study <span aria-hidden="true">→</span></a>
       </article>
       <article class="work-card" data-cat="fullstack" aria-roledescription="slide" aria-label="7 of 8">
         <div class="vis-frame media-shot"><div class="shot-bar" aria-hidden="true"><span class="wdot"></span><span class="wdot"></span><span class="wdot"></span><span class="shot-url">healthwire.pk</span></div><img src="assets/work/healthwire.jpg" alt="Healthwire homepage: order medicines and book lab tests" loading="lazy" width="1200" height="750"></div>
